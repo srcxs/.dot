@@ -1,8 +1,8 @@
 # .dot
 
-.dot is made to be the better UTOPIA, utopia and its
-bundled game library are included under the GNU Affero General Public License
-v3.0; see [LICENSE](./LICENSE).
+enjoy, and give creds if you steal please.
+
+
 
 ## Run locally
 
