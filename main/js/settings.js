@@ -3,7 +3,7 @@ var tab_cloak = document.getElementById("tab_cloak");
 var quick_links = document.getElementById("quick_links");
 var auto_cloak = document.getElementById("auto_cloak");
 var anti_close = document.getElementById("anti_close");
-var allSettings = document.querySelectorAll("input");
+var allSettings = document.querySelectorAll("input[type='checkbox']");
 var tabPresets = document.querySelectorAll("#details .tab");
 var customTab = document.querySelectorAll("#detailBtn")[0];
 var cancelBtn = document.querySelector("#removeBtn");
@@ -140,6 +140,7 @@ for(var i=0;i<allSettings.length;i++){
 
     allSettings[i].onclick = function() {
         localStorage.setItem(this.id, this.checked);
+        if (window.applyDotPreferences) window.applyDotPreferences();
         document.querySelector("#" + this.id + " + label + p").classList.remove("appear");
         void document.querySelector("#" + this.id + " + label + p").offsetWidth;
         document.querySelector("#" + this.id + " + label + p").classList.add("appear");
@@ -215,3 +216,5 @@ customTab.onclick = function() {
     saveTabCloak(this.tabTitle, this.tabIcon);
     cancelBtn.style.display = "inline";
 }
+
+if (window.applyDotPreferences) window.applyDotPreferences();

@@ -89,7 +89,7 @@
     document.documentElement.style.setProperty("--theme-border", theme.border);
     document.documentElement.style.setProperty("--theme-navbar", theme.navbar);
     document.documentElement.style.setProperty("--col", accent);
-    document.documentElement.style.setProperty("--ui-scale", scale);
+    document.documentElement.style.fontSize = (scale * 100) + "%";
     document.documentElement.classList.toggle("reduce-motion", localStorage.getItem("reduce_motion") === "true");
     document.documentElement.classList.toggle("extra-large-icons", localStorage.getItem("large_icons") === "true");
     document.documentElement.classList.toggle("compact-layout", localStorage.getItem("compact_layout") === "true");

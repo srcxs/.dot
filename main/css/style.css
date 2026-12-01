@@ -16,6 +16,7 @@
 
 html {
   height: 100vh;
+  font-size: 100%;
 }
 
 @keyframes fadeIn {
@@ -44,6 +45,16 @@ body {
   background-color: var(--theme-base);
   
   font-family: 'Chakra Petch', sans-serif;
+  font-size: 1rem;
+}
+
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  scroll-behavior: auto !important;
+  transition-duration: 0.01ms !important;
 }
 
 .center {

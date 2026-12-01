@@ -5,14 +5,11 @@ const port = process.env.PORT || 3000;
 
 const bare =  createServer('/bare/');
 const serve = new nodeStatic.Server('main/');
-const serveAppwrite = new nodeStatic.Server('node_modules/appwrite/dist/iife/');
 const server = http.createServer();
 
 server.on('request', (req, res) => {
   if (bare.shouldRoute(req)) {
     bare.routeRequest(req, res);
-  } else if (req.method === 'GET' && req.url === '/vendor/appwrite.js') {
-    serveAppwrite.serveFile('/sdk.js', 200, {}, req, res);
   } else {
     serve.serve(req, res);
   }

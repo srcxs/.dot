@@ -10,7 +10,12 @@
   var config = window.DOT_FIREBASE_CONFIG;
   var requiredConfig = ["apiKey", "authDomain", "projectId", "appId"];
 
-  if (!window.firebase || !config || requiredConfig.some(function (key) {
+  if (!window.firebase) {
+    status.textContent = "The Firebase SDK did not load. Check the network connection and reload.";
+    return;
+  }
+
+  if (!config || requiredConfig.some(function (key) {
     return typeof config[key] !== "string" || !config[key].trim();
   })) {
     status.textContent = "Chat needs a Firebase web app configuration. Add its values to /js/firebase-config.js.";

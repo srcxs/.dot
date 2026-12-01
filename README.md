@@ -1,6 +1,10 @@
 # .dot
 
+enjoy, and give creds if you steal please.
+
 .dot is made to be the best.
+The bundled game library is included under the GNU Affero General Public License
+v3.0; see [LICENSE](./LICENSE).
 
 ## Run locally
 
@@ -11,14 +15,49 @@ npm start
 
 The server listens on port `3000` by default. Set `PORT` to use another port.
 
-## Appwrite chat setup
+The images supplied for .dot are in [`main/img/`](./main/img/). The chat's
+`circle.svg` and `expand.svg` are from
+[arihant-jain-09/discord-clone](https://github.com/arihant-jain-09/discord-clone)
+under MIT; see `main/img/chat-assets/LICENSE-MIT.txt`.
+The favicon is still the upstream file and can be replaced when the .dot
+favicon is available.
 
-The chat uses the public Appwrite Web SDK configuration in `main/js/appwrite-config.js`; it does not use an API key. In the configured Appwrite project:
+## Appearances and settings
 
-1. Add a Web platform for the host serving `.dot` (for local development, add `localhost`).
-2. Enable anonymous authentication.
-3. Create database `dot-chat` and table `messages`.
-4. Add required string columns `displayName` (maximum 32 characters) and `message` (maximum 500 characters).
-5. Grant the `users` role read and create permissions on the table, with row security enabled. The client grants each message read access to `users`; leave update and delete disabled.
+The Appearances page combines background and style controls. Uploaded backgrounds accept PNG, JPEG, or WebP images up to 1.5 MB and are stored locally in the browser. Accent color, background dimming, and interface size are saved locally as well. Website navigation does not accept `blob:` or `data:` URLs.
 
-The `users` role includes Appwrite anonymous-session users. Guest messages are visible to other guests. If the database or table IDs differ, update `databaseId` and `tableId` in `main/js/appwrite-config.js`. Never put an Appwrite API key in browser code or a public Gist.
+## Firebase chat setup
+
+The public `.dot` chat uses Firebase Anonymous Authentication and Cloud Firestore.
+
+1. Create a Firebase project and register a Web app.
+2. Enable **Anonymous** in Authentication > Sign-in method.
+3. Create a Cloud Firestore database.
+4. Add the Firebase web app's `apiKey`, `authDomain`, `projectId`, and `appId` to `main/js/firebase-config.js`. These web configuration values identify the project; they are not service-account credentials.
+5. Add the site host (including `localhost` for local development) to Authentication's authorized domains.
+6. Publish Firestore rules like these:
+
+```text
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /messages/{messageId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasAll(['displayName', 'message', 'uid', 'createdAt'])
+        && request.resource.data.keys().hasOnly(['displayName', 'message', 'uid', 'createdAt'])
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() > 0
+        && request.resource.data.displayName.size() <= 32
+        && request.resource.data.message is string
+        && request.resource.data.message.size() > 0
+        && request.resource.data.message.size() <= 500
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.createdAt == request.time;
+      allow update, delete: if false;
+    }
+  }
+}
+```
+
+Guest messages are public to signed-in guests. Do not use Firebase Admin/service-account credentials in browser code. AI remains disabled until a server-side provider configuration is supplied; the linked Gist is not a script and should not be embedded as one.
