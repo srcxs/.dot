@@ -1,6 +1,6 @@
 # .dot
 
-.dot is a rebranded fork of the upstream application. The application and its
+.dot is made to be the better UTOPIA, utopia and its
 bundled game library are included under the GNU Affero General Public License
 v3.0; see [LICENSE](./LICENSE).
 
