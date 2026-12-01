@@ -70,6 +70,11 @@
     <div id="mainContent">
       <span class="title">.dot</span><br>
       <input type="text" placeholder="Dive into the web" id="search"><br>
+      <label class="proxy-engine-label" for="proxyEngine">Browser engine</label>
+      <select id="proxyEngine" class="proxy-engine">
+        <option value="uv">Ultraviolet</option>
+        <option value="scramjet">Scramjet</option>
+      </select>
       <div id="loading"><span class="loader"></span><span></span></div>
       <nav class="dot-launcher" aria-label=".dot shortcuts">
         <button class="launcher-button" type="button" data-service="AI provider">
@@ -92,9 +97,6 @@
         </a>
         <a class="launcher-button" href="/style.html">
           <img src="/main/img/styles-button.png" alt=""><span>Appearances</span>
-        </a>
-        <a class="launcher-button" href="/style.html#backgrounds">
-          <img src="/main/img/styles-button.png" alt=""><span>Backgrounds</span>
         </a>
       </nav>
         <!--<a href="settings.html" class="blackBtn" id="set"><span class="material-symbols-outlined">settings</span>&nbsp;Customize settings</a>-->

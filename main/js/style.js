@@ -1,4 +1,5 @@
 (function () {
+  var appearanceTabs = Array.prototype.slice.call(document.querySelectorAll(".page-tabs [data-panel]"));
   var backgroundButtons = document.querySelectorAll("[data-background]");
   var accentButtons = document.querySelectorAll("[data-accent]");
   var resetButton = document.getElementById("resetAppearance");
@@ -12,6 +13,33 @@
   var overlayValue = document.getElementById("backgroundOverlayValue");
   var scaleInput = document.getElementById("interfaceScale");
   var scaleValue = document.getElementById("interfaceScaleValue");
+
+  function activateTab(button, focus) {
+    appearanceTabs.forEach(function (tab) {
+      var selected = tab === button;
+      tab.setAttribute("aria-selected", String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      var panel = document.getElementById(tab.dataset.panel);
+      if (panel) panel.hidden = !selected;
+    });
+    if (focus) button.focus();
+  }
+
+  appearanceTabs.forEach(function (tab, index) {
+    tab.addEventListener("click", function () {
+      activateTab(tab, false);
+    });
+    tab.addEventListener("keydown", function (event) {
+      var nextIndex = index;
+      if (event.key === "ArrowRight") nextIndex = (index + 1) % appearanceTabs.length;
+      else if (event.key === "ArrowLeft") nextIndex = (index - 1 + appearanceTabs.length) % appearanceTabs.length;
+      else if (event.key === "Home") nextIndex = 0;
+      else if (event.key === "End") nextIndex = appearanceTabs.length - 1;
+      else return;
+      event.preventDefault();
+      activateTab(appearanceTabs[nextIndex], true);
+    });
+  });
 
   function uploadedBackground() {
     var image = localStorage.getItem("dot-custom-background");
@@ -171,6 +199,13 @@
       window.applyDotPreferences();
       updateSelected();
     });
+  }
+
+  if (window.location.hash === "#backgrounds" && appearanceTabs.length) {
+    var backgroundTab = appearanceTabs.find(function (tab) {
+      return tab.dataset.panel === "appearanceBackgroundPanel";
+    });
+    if (backgroundTab) activateTab(backgroundTab, false);
   }
 
   updateSelected();

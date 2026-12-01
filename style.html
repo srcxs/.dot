@@ -29,9 +29,43 @@
   </navbar>
   <main class="launcher-page">
     <h1>Appearances</h1>
-    <p class="appearance-intro">Personalize your background, accent, contrast, and interface size. Choices are saved on this device.</p>
-    <section aria-labelledby="accentHeading">
-      <h2 id="accentHeading">Accent color</h2>
+    <p class="appearance-intro">Personalize your background, accent, and interface size. Choices are saved on this device.</p>
+    <div class="page-tabs" role="tablist" aria-label="Appearance categories">
+      <button class="page-tab" id="appearanceBackgroundTab" type="button" role="tab" aria-selected="true" aria-controls="appearanceBackgroundPanel" data-panel="appearanceBackgroundPanel">Background</button>
+      <button class="page-tab" id="appearanceColorsTab" type="button" role="tab" aria-selected="false" aria-controls="appearanceColorsPanel" data-panel="appearanceColorsPanel" tabindex="-1">Colors</button>
+      <button class="page-tab" id="appearanceInterfaceTab" type="button" role="tab" aria-selected="false" aria-controls="appearanceInterfacePanel" data-panel="appearanceInterfacePanel" tabindex="-1">Interface</button>
+    </div>
+    <section class="page-tab-panel appearance-panel" id="appearanceBackgroundPanel" role="tabpanel" aria-labelledby="appearanceBackgroundTab">
+      <section id="backgrounds" aria-labelledby="backgroundHeading">
+        <h2 id="backgroundHeading">Background</h2>
+        <div class="background-grid">
+          <button class="background-choice" type="button" data-background="/main/img/background.png" aria-pressed="false">
+            <img src="/main/img/background.png" alt="">Cherry blossoms
+          </button>
+          <button class="background-choice" type="button" data-background="/main/img/backgroudn2.png" aria-pressed="false">
+            <img src="/main/img/backgroudn2.png" alt="">Silver
+          </button>
+          <button class="background-choice" type="button" data-background="/main/img/background3.png" aria-pressed="false">
+            <img src="/main/img/background3.png" alt="">Coffee
+          </button>
+          <button class="background-choice" type="button" data-background="/main/img/background4.png" aria-pressed="false">
+            <img src="/main/img/background4.png" alt="">Dark blue
+          </button>
+          <button class="background-choice" type="button" id="customBackgroundChoice" hidden aria-pressed="false">
+            <img id="customBackgroundPreview" alt="">Uploaded background
+          </button>
+        </div>
+        <div class="appearance-upload">
+          <label for="backgroundUpload">Upload a background image (PNG, JPEG, or WebP; up to 1.5 MB)</label>
+          <input id="backgroundUpload" type="file" accept="image/png,image/jpeg,image/webp">
+          <button class="btn" type="button" id="removeBackground">Remove uploaded image</button>
+          <p id="backgroundUploadStatus" class="launcher-status" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+    </section>
+    <section class="page-tab-panel appearance-panel" id="appearanceColorsPanel" role="tabpanel" aria-labelledby="appearanceColorsTab" hidden>
+      <section aria-labelledby="accentHeading">
+        <h2 id="accentHeading">Accent color</h2>
       <div class="accent-grid">
         <button class="accent-choice" type="button" data-accent="teal" aria-pressed="false">
           <span class="accent-swatch" style="background:rgb(90,190,190)"></span>Teal
@@ -65,39 +99,16 @@
         </button>
       </div>
       <label class="appearance-control" for="customAccent">Custom accent <input id="customAccent" type="color" value="#f491b4"></label>
+      </section>
     </section>
-    <section id="backgrounds" aria-labelledby="backgroundHeading">
-      <h2 id="backgroundHeading">Backgrounds</h2>
-      <div class="background-grid">
-        <button class="background-choice" type="button" data-background="/main/img/background.png" aria-pressed="false">
-          <img src="/main/img/background.png" alt="">Cherry blossoms
-        </button>
-        <button class="background-choice" type="button" data-background="/main/img/backgroudn2.png" aria-pressed="false">
-          <img src="/main/img/backgroudn2.png" alt="">Silver
-        </button>
-        <button class="background-choice" type="button" data-background="/main/img/background3.png" aria-pressed="false">
-          <img src="/main/img/background3.png" alt="">Coffee
-        </button>
-        <button class="background-choice" type="button" data-background="/main/img/background4.png" aria-pressed="false">
-          <img src="/main/img/background4.png" alt="">Dark blue
-        </button>
-        <button class="background-choice" type="button" id="customBackgroundChoice" hidden aria-pressed="false">
-          <img id="customBackgroundPreview" alt="">Uploaded background
-        </button>
-      </div>
-      <div class="appearance-upload">
-        <label for="backgroundUpload">Upload a background image (PNG, JPEG, or WebP; up to 1.5 MB)</label>
-        <input id="backgroundUpload" type="file" accept="image/png,image/jpeg,image/webp">
-        <button class="btn" type="button" id="removeBackground">Remove uploaded image</button>
-        <p id="backgroundUploadStatus" class="launcher-status" role="status" aria-live="polite"></p>
-      </div>
-    </section>
-    <section class="appearance-adjustments" aria-labelledby="adjustmentsHeading">
-      <h2 id="adjustmentsHeading">Fine-tune</h2>
-      <label for="backgroundOverlay">Background dimming <output id="backgroundOverlayValue">42%</output></label>
-      <input id="backgroundOverlay" type="range" min="0" max="80" step="1" value="42">
-      <label for="interfaceScale">Interface size <output id="interfaceScaleValue">100%</output></label>
-      <input id="interfaceScale" type="range" min="0.85" max="1.2" step="0.05" value="1">
+    <section class="page-tab-panel appearance-panel" id="appearanceInterfacePanel" role="tabpanel" aria-labelledby="appearanceInterfaceTab" hidden>
+      <section class="appearance-adjustments" aria-labelledby="adjustmentsHeading">
+        <h2 id="adjustmentsHeading">Interface</h2>
+        <label for="backgroundOverlay">Background dimming <output id="backgroundOverlayValue">42%</output></label>
+        <input id="backgroundOverlay" type="range" min="0" max="80" step="1" value="42">
+        <label for="interfaceScale">Interface size <output id="interfaceScaleValue">100%</output></label>
+        <input id="interfaceScale" type="range" min="0.85" max="1.2" step="0.05" value="1">
+      </section>
     </section>
     <button class="btn" type="button" id="resetAppearance">Reset appearance</button>
   </main>

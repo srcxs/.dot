@@ -1,20 +1,9 @@
 var search = document.getElementById("search");
 var loading = document.querySelector("#loading");
-//var submitBtn = document.querySelector(".submit");
-//var loadingText = '<img src="/img/loading.png" class="loading" style="margin:0" height="16">';
+var proxyEngine = document.getElementById("proxyEngine");
 
 function submitUrl(prx){
-  if(/\S/.test(search.value)){
-    //submitBtn.innerHTML = loadingText;
-    quickGo(search.value, prx);
-  }
-}
-
-function decodeUrl(str){
-  if (!str) return str;
-  let [ input, ...search ] = str.split('?');
-
-  return decodeURIComponent(input).split('').map((char, ind) => ind % 2 ? String.fromCharCode(char.charCodeAt(0) ^ 2) : char).join('') + (search.length ? '?' + search.join('?') : '');
+  if (search && /\S/.test(search.value)) quickGo(search.value, prx);
 }
 
 if(/*localStorage.getItem("ab_cloak") == "true" && */window.top.location.href != "about:blank") {
@@ -32,72 +21,48 @@ if(/*localStorage.getItem("ab_cloak") == "true" && */window.top.location.href !=
   window.top.location.replace("https://www.google.com");
 }*/
 
-if(search){search.addEventListener('keydown', function onEvent(e) {
-  if (e.key === "Enter"){uv(search.value)}  if(e.key === "Escape"){search.blur()}   })  };
-//submitBtn.onclick = () => {uv(search.value)};
-
-/* ENCODING URL */
-
-function encodeB64(str){
-  str = str.toString();
-  const b64chs = Array.from('ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=');
-  let u32;
-  let c0; 
-  let c1; 
-  let c2; 
-  let asc = '';
-  let pad = str.length % 3;
-  
-  for (let i = 0; i < str.length;) {
-    if((c0 = str.charCodeAt(i++)) > 255 || (c1 = str.charCodeAt(i++)) > 255 || (c2 = str.charCodeAt(i++)) > 255)throw new TypeError('invalid character found');
-    u32 = (c0 << 16) | (c1 << 8) | c2;
-    asc += b64chs[u32 >> 18 & 63]
-        + b64chs[u32 >> 12 & 63]
-        + b64chs[u32 >> 6 & 63]
-        + b64chs[u32 & 63];
-  }
-  
-  return encodeURIComponent(pad ? asc.slice(0, pad - 3) + '==='.substr(pad) : asc);
+if (search) {
+  search.addEventListener("keydown", function (event) {
+    if (event.key === "Enter") quickGo(search.value, proxyEngine && proxyEngine.value);
+    if (event.key === "Escape") search.blur();
+  });
 }
-
-function encodeXor(str){
-  if (!str) return str;
-  return encodeURIComponent(str.toString().split('').map((char, ind) => ind % 2 ? String.fromCharCode(char.charCodeAt() ^ 2) : char).join(''));
-}
-
-/* GETTING URL */
 
 function quickGo(url, prx){
-  if(prx == "wm"){
-    wm(defaultUrl(url));
+  var normalizedUrl = normalizeUrl(url);
+  if (!normalizedUrl) {
+    var status = loading && loading.querySelectorAll("span")[1];
+    if (loading) loading.style.display = "flex";
+    if (status) status.innerText = "Enter a valid HTTP(S) address or search term.";
+    return;
   }
-  else if(prx == "uv"){
-    uv(url);
-  }/* else {
-    cr(defaultUrl(url));
-  }*/
+
+  if (prx === "scramjet") {
+    window.location.href = "/scramjet.html?url=" + encodeURIComponent(normalizedUrl);
+    return;
+  }
+
+  uv(normalizedUrl);
 }
 
-function defaultUrl(url){
-  if( !url.includes('.') && !url.startsWith('https://') && !url.startsWith('http://') ){
-    this.url = "https://www.google.com/search?q=" + url;
+function normalizeUrl(value) {
+  var input = value.trim();
+  if (!input) return "";
+  if (!/^[a-z][a-z\d+.-]*:/i.test(input) &&
+      !input.includes(".") && !/^localhost(?::\d+)?(?:\/|$)/i.test(input)) {
+    var searchUrl = new URL("https://www.google.com/search");
+    searchUrl.searchParams.set("q", input);
+    return searchUrl.href;
   }
-  else if (url.startsWith('https://')) {
-    this.url = url;
-  } else if(url.startsWith('http://')) {
-    this.url = 'https://' + url.substring(7);
-  } else if (url.startsWith('//')) {
-    url = 'https:' + url;
-  } else {
-    this.url = 'https://' + url;
-  }
-  return this.url;
-}
 
-function isUrl(val = ''){ //uv
-  if (/^http(s?):\/\//.test(val) || val.includes('.') && val.substr(0, 1) !== ' ') return true;
-  return false;
-};
+  try {
+    var parsed = new URL(/^[a-z][a-z\d+.-]*:/i.test(input) ? input : "https://" + input);
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return "";
+    return parsed.href;
+  } catch (error) {
+    return "";
+  }
+}
 
 /* BUTTON FUNCTIONS */
 /*
@@ -121,42 +86,40 @@ function cr(url) { // Open Corrosion
   window.location.href = "/beta/" + encodeB64(url);
 }
 */
-function uv(url) { // Open Ultraviolet
-  loading.style.display = "flex";
-  loading.querySelectorAll("span")[1].innerText = "loading content";
+function uv(url) {
+  var loadingMessage = loading && loading.querySelectorAll("span")[1];
+  if (loading) loading.style.display = "flex";
+  if (loadingMessage) loadingMessage.innerText = "loading content";
   window.setTimeout(function(){
-    loading.querySelectorAll("span")[1].innerText = "heavy server load may cause slowness";
+    if (loadingMessage) loadingMessage.innerText = "heavy server load may cause slowness";
   }, 2500);
   window.setTimeout(function(){
-    loading.querySelectorAll("span")[1].innerText = "there might be an error; please try again";
+    if (loadingMessage) loadingMessage.innerText = "there might be an error; please try again";
   }, 15000);
-  window.navigator.serviceWorker.register('./sw.js', {
+  if (!navigator.serviceWorker) {
+    if (loadingMessage) loadingMessage.innerText = "Ultraviolet requires a browser with service worker support.";
+    return;
+  }
+  navigator.serviceWorker.register('/sw.js', {
     scope: __uv$config.prefix
   }).then(() => {
-    this.url = url.trim();
-    if (!isUrl(this.url)) this.url = 'https://www.google.com/search?q=' + this.url;
-    else if (!(this.url.startsWith('https://') || this.url.startsWith('http://'))) this.url = 'http://' + this.url;
-    if(url != ""){
-      if(localStorage.getItem("ab_cloak") == "true") {
-        var tab = window.open('about:blank', '_blank');
-        tab.document.documentElement.innerHTML = '<!DOCTYPE html><html><head><title>' + /*(localStorage.getItem("tabCloakTitle") ? localStorage.getItem("tabCloakTitle") : ".dot")*/'.dot' + '</title><link rel="icon" type="image/png" href="' + /*(localStorage.getItem("tabCloakIcon") ? localStorage.getItem("tabCloakIcon") : window.location.origin + "/favicon.ico")*/window.location.origin + "/favicon.ico" + '"><style>body {margin:0;overflow:hidden}</style></head><body><iframe width="100%" height="100%" src="' + window.location.origin + __uv$config.prefix + encodeXor(this.url) + '" frameborder="0"></iframe></body></html>';
-        tab.document.close();
-    
-        window.top.location.replace("https://www.google.com");
-      } else {
-        window.location.href = __uv$config.prefix + encodeXor(this.url);
-      }
+    var destination = __uv$config.prefix + __uv$config.encodeUrl(url);
+    if (localStorage.getItem("ab_cloak") === "true") {
+      var tab = window.open("about:blank", "_blank");
+      if (!tab) throw new Error("The browser blocked the new tab.");
+      tab.document.title = ".dot";
+      tab.document.body.style.margin = "0";
+      var frame = tab.document.createElement("iframe");
+      frame.src = new URL(destination, window.location.origin).href;
+      frame.title = "Ultraviolet browser";
+      frame.style.cssText = "position:fixed;inset:0;width:100%;height:100%;border:0";
+      tab.document.body.appendChild(frame);
+      window.top.location.replace("https://www.google.com");
+    } else {
+      window.location.href = destination;
     }
+  }).catch(function (error) {
+    console.error("Could not start Ultraviolet.", error);
+    if (loadingMessage) loadingMessage.innerText = "Ultraviolet could not start. Check that this site is served over HTTPS or localhost.";
   });
 }
-
-function rh() { // Open Rammerhead
-  wlh = window.location.hostname;
-  window.location.href = "https://r." + (wlh.startsWith("www") ? wlh.substring(4) : wlh);
-}
-/*
-function wm(url) { // Open Womginx
-  wlh = window.location.hostname;
-  window.location.href = "https://science." + (wlh.startsWith("www") ? wlh.substring(4) : wlh) + "/main/" + quickGo(url);
-}
-*/

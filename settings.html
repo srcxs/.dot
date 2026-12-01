@@ -18,6 +18,7 @@
   <link rel="icon" type="image/png" href="/main/favicon.ico">
   <link href="/main/css/style.css" rel="stylesheet" type="text/css" />
   <link href="/main/css/nav.css" rel="stylesheet" type="text/css" />
+  <link href="/main/css/launcher.css" rel="stylesheet" type="text/css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@48,300,0,0" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -60,6 +61,11 @@
   <div class="horizon-center">
     <div id="mainContent">
         <span class="title">Settings</span><br>
+        <div class="page-tabs settings-tabs" role="tablist" aria-label="Settings categories">
+          <button class="page-tab" id="generalSettingsTab" type="button" role="tab" aria-selected="true" aria-controls="generalSettingsPanel" data-panel="generalSettingsPanel">General</button>
+          <button class="page-tab" id="settingsDataTab" type="button" role="tab" aria-selected="false" aria-controls="settingsDataPanel" data-panel="settingsDataPanel" tabindex="-1">Data</button>
+        </div>
+        <section class="page-tab-panel settings-panel" id="generalSettingsPanel" role="tabpanel" aria-labelledby="generalSettingsTab">
         <h2 class="settings-section-title">General</h2>
         <div class="settings">
           <div class="setting">
@@ -124,9 +130,23 @@
           </div>
         </div>
         <p class="settings-appearance-link"><a href="/style.html">Customize appearances</a></p>
+        </section>
+        <section class="page-tab-panel settings-panel settings-data-panel" id="settingsDataPanel" role="tabpanel" aria-labelledby="settingsDataTab" hidden>
+          <h2 class="settings-section-title">Data</h2>
+          <p class="settings-data-intro">Back up or restore your .dot preferences and saved Quick Links on this device.</p>
+          <div class="settings-data-actions">
+            <button class="btn" type="button" id="exportSettings">Export settings</button>
+            <input id="importSettingsFile" type="file" accept="application/json,.json">
+            <label class="btn settings-import-button" for="importSettingsFile">Import settings</label>
+          </div>
+          <p class="launcher-status" id="settingsDataStatus" role="status" aria-live="polite"></p>
+        </section>
     </div>
   </div>
   
+  <script src="/main/uv/uv.bundle.js"></script>
+  <script src="/main/uv/uv.config.js"></script>
+  <script src="/main/js/uv.js"></script>
   <script src="/main/js/settings.js"></script>
   
   <div class="facts">

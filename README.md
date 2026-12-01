@@ -9,7 +9,23 @@ npm install
 npm start
 ```
 
+Use Node.js 20.19 or newer.
+
 The server listens on port `3000` by default. Set `PORT` to use another port.
+`npm start` builds the Scramjet browser assets before starting the server.
+The Node server also starts a Wisp backend on loopback port `4142` (override
+with `WISP_PORT`) and exposes it through `/wisp/` on the app server. Its
+outbound connection policy blocks loopback/private destinations and common
+administrative ports. The server must support WebSocket upgrades.
+
+Ultraviolet and Scramjet are available from the home-page browser engine
+selector. Both require HTTPS in production (localhost is suitable for local
+development). Rammerhead is not enabled because this repository has no
+Rammerhead server URL configured. Vercel's serverless runtime cannot host the
+Bare or Wisp WebSocket backends; deploy the Node server on a host that supports
+persistent WebSocket upgrades to use the proxy engines. See the
+[Scramjet documentation](https://github.com/MercuryWorkshop/scramjet/wiki) for
+upstream integration and troubleshooting notes.
 
 GitHub Pages serves the site pages from the repository root. Shared assets,
 JavaScript, stylesheets, and the game library remain under `main/`; the page

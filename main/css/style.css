@@ -265,6 +265,24 @@ br {
   user-select: none;
 }
 
+#mainContent .proxy-engine-label {
+  display: block;
+  margin: 0 0 5px;
+  color: var(--col);
+  font-size: 13px;
+}
+
+#mainContent .proxy-engine {
+  max-width: 220px;
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--theme-border);
+  border-radius: 20px;
+  background: rgba(0, 0, 0, 0.5);
+  color: lightgray;
+  font: inherit;
+}
+
 #mainContent input[type=text]:focus::placeholder, #gamContent input[type=text]:focus::placeholder {
   color: transparent;
 }
