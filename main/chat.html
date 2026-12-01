@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content=".dot">
+  <title>.dot - Chat</title>
+  <link rel="icon" type="image/png" href="/favicon.ico">
+  <link href="/css/style.css" rel="stylesheet" type="text/css">
+  <link href="/css/nav.css" rel="stylesheet" type="text/css">
+  <link href="/css/launcher.css" rel="stylesheet" type="text/css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <script src="/js/preferences.js"></script>
+</head>
+<body>
+  <navbar class="navbar">
+    <div class="title"><a href="/main.html"><img src="/favicon.ico" alt=".dot">&nbsp;.dot</a></div>
+    <div class="pages">
+      <ul>
+        <li><a href="/apps.html" id="pageHover"><img class="nav-icon" src="/img/apps-button.png" alt="">Apps</a></li>
+        <li><a href="/gams/" id="pageHover"><img class="nav-icon" src="/img/game-button.png" alt="">Games</a></li>
+        <li><a href="/settings.html" id="pageHover"><img class="nav-icon" src="/img/settings.png" alt="">Settings</a></li>
+        <li><a href="/style.html" id="pageHover"><img class="nav-icon" src="/img/styles-button.png" alt="">Style</a></li>
+      </ul>
+      <span class="hamburger"><span class="material-icons" id="menuBtn">menu</span></span>
+    </div>
+  </navbar>
+  <main class="launcher-page chat-page">
+    <h1>Chat</h1>
+    <p id="chatStatus" class="launcher-status" role="status" aria-live="polite">Connecting to Appwrite...</p>
+    <section class="chat-shell" aria-label="Public chat">
+      <ol id="chatMessages" class="chat-messages" aria-live="polite"></ol>
+      <form id="chatForm" class="chat-form">
+        <label for="chatName">Display name</label>
+        <input id="chatName" name="displayName" type="text" maxlength="32" autocomplete="nickname" required>
+        <label for="chatMessage">Message</label>
+        <textarea id="chatMessage" name="message" maxlength="500" rows="3" required></textarea>
+        <div class="chat-actions">
+          <button class="btn" type="button" id="refreshChat">Refresh</button>
+          <button class="btn" type="submit" id="sendChat" disabled>Send</button>
+        </div>
+      </form>
+    </section>
+  </main>
+  <script src="/vendor/appwrite.js"></script>
+  <script src="/js/appwrite-config.js"></script>
+  <script src="/js/chat.js"></script>
+  <script src="/js/ub/nav.js"></script>
+</body>
+</html>

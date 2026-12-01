@@ -1,0 +1,257 @@
+.dot-launcher {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(74px, 100px));
+  justify-content: center;
+  gap: 12px;
+  margin: 22px auto 0;
+}
+
+.launcher-button {
+  display: flex;
+  min-height: 92px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 8px;
+  border: 1px solid var(--theme-border);
+  border-radius: 12px;
+  background: var(--theme-surface);
+  color: #eee;
+  font: inherit;
+  font-size: 0.9rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.launcher-button:hover,
+.launcher-button:focus-visible {
+  background: var(--theme-surface-strong);
+  transform: translateY(-2px);
+  outline: 2px solid var(--col);
+  outline-offset: 2px;
+}
+
+.launcher-button img {
+  width: 54px;
+  height: 42px;
+  object-fit: contain;
+}
+
+.launcher-page {
+  width: min(1100px, 94vw);
+  margin: 36px auto;
+  color: #f2f2f2;
+  text-align: center;
+}
+
+.launcher-page h1 {
+  margin-bottom: 24px;
+  color: var(--col);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+}
+
+.launcher-page h2 {
+  margin: 24px 0 14px;
+  color: #f2f2f2;
+}
+
+.apps-grid,
+.background-grid,
+.accent-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 14px;
+  margin: 16px auto;
+}
+
+.apps-grid .launcher-button {
+  min-height: 128px;
+}
+
+.quick-links-panel {
+  padding: 18px;
+  border: 1px solid var(--theme-border);
+  border-radius: 12px;
+  background: var(--theme-surface);
+}
+
+.quick-link-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.quick-link-list a,
+.launcher-page .text-link {
+  color: #dcecff;
+}
+
+.quick-link-list a {
+  padding: 8px 14px;
+  border: 1px solid var(--theme-border);
+  border-radius: 999px;
+  background: var(--theme-surface-strong);
+  text-decoration: none;
+}
+
+.quick-link-list a:hover {
+  border-color: var(--col);
+}
+
+.background-choice,
+.accent-choice {
+  overflow: hidden;
+  padding: 8px;
+  border: 2px solid var(--theme-border);
+  border-radius: 12px;
+  background: var(--theme-surface);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.background-choice[aria-pressed="true"],
+.accent-choice[aria-pressed="true"] {
+  border-color: var(--col);
+  box-shadow: 0 0 0 2px var(--col);
+}
+
+.background-choice img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 8px;
+  border-radius: 7px;
+  object-fit: cover;
+}
+
+.accent-swatch {
+  display: block;
+  height: 48px;
+  margin-bottom: 8px;
+  border-radius: 7px;
+}
+
+.clock-display {
+  margin: 12vh auto 24px;
+  color: var(--col);
+  font-size: clamp(3rem, 12vw, 8rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.clock-date {
+  color: #eee;
+  font-size: clamp(1.2rem, 3vw, 2rem);
+}
+
+.launcher-status {
+  min-height: 1.5em;
+  color: #ddd;
+}
+
+.chat-page {
+  max-width: 760px;
+}
+
+.chat-shell {
+  padding: 18px;
+  border: 1px solid var(--theme-border);
+  border-radius: 12px;
+  background: var(--theme-surface);
+  text-align: left;
+}
+
+.chat-messages {
+  display: flex;
+  min-height: 220px;
+  max-height: 48vh;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  padding: 0;
+  list-style: none;
+}
+
+.chat-message {
+  padding: 10px 12px;
+  border: 1px solid var(--theme-border);
+  border-radius: 8px;
+  background: var(--theme-surface-strong);
+  overflow-wrap: anywhere;
+}
+
+.chat-message-heading {
+  display: inline;
+  color: var(--col);
+  font-weight: 600;
+}
+
+.chat-message time {
+  float: right;
+  color: #bbb;
+  font-size: 0.8rem;
+}
+
+.chat-message p {
+  margin-top: 5px;
+  white-space: pre-wrap;
+}
+
+.chat-form {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.chat-form input,
+.chat-form textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--theme-border);
+  border-radius: 7px;
+  background: var(--theme-surface-strong);
+  color: #fff;
+  font: inherit;
+}
+
+.chat-form textarea {
+  resize: vertical;
+}
+
+.chat-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.chat-actions .btn {
+  margin-top: 4px;
+}
+
+.chat-actions .btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+@media (max-width: 520px) {
+  .dot-launcher {
+    grid-template-columns: repeat(4, minmax(60px, 1fr));
+    width: 94vw;
+    gap: 7px;
+  }
+
+  .launcher-button {
+    min-height: 78px;
+    padding: 7px 4px;
+    font-size: 0.78rem;
+  }
+
+  .launcher-button img {
+    width: 44px;
+    height: 34px;
+  }
+}

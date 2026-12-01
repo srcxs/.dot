@@ -1,0 +1,81 @@
+(function () {
+  var backgrounds = [
+    "/img/background.png",
+    "/img/backgroudn2.png",
+    "/img/background3.png",
+    "/img/background4.png"
+  ];
+  var themes = {
+    "/img/background.png": {
+      accent: "rgb(244, 145, 180)",
+      base: "#30121e",
+      overlay: "rgba(36, 10, 23, 0.48)",
+      surface: "rgba(89, 39, 57, 0.82)",
+      surfaceStrong: "rgba(48, 20, 33, 0.94)",
+      border: "rgba(245, 168, 193, 0.55)",
+      navbar: "rgba(57, 27, 40, 0.94)"
+    },
+    "/img/backgroudn2.png": {
+      accent: "rgb(190, 202, 214)",
+      base: "#191c22",
+      overlay: "rgba(15, 17, 22, 0.48)",
+      surface: "rgba(47, 51, 59, 0.84)",
+      surfaceStrong: "rgba(27, 30, 36, 0.95)",
+      border: "rgba(190, 202, 214, 0.52)",
+      navbar: "rgba(35, 38, 44, 0.95)"
+    },
+    "/img/background3.png": {
+      accent: "rgb(211, 161, 111)",
+      base: "#20140e",
+      overlay: "rgba(23, 13, 7, 0.54)",
+      surface: "rgba(66, 45, 29, 0.86)",
+      surfaceStrong: "rgba(39, 25, 16, 0.95)",
+      border: "rgba(211, 161, 111, 0.52)",
+      navbar: "rgba(48, 32, 21, 0.95)"
+    },
+    "/img/background4.png": {
+      accent: "rgb(115, 165, 235)",
+      base: "#071020",
+      overlay: "rgba(2, 8, 24, 0.57)",
+      surface: "rgba(16, 29, 52, 0.86)",
+      surfaceStrong: "rgba(7, 17, 35, 0.95)",
+      border: "rgba(115, 165, 235, 0.52)",
+      navbar: "rgba(10, 21, 40, 0.95)"
+    }
+  };
+  var accents = {
+    teal: "rgb(90, 190, 190)",
+    purple: "rgb(180, 125, 235)",
+    pink: "rgb(235, 125, 180)",
+    blue: "rgb(115, 165, 235)"
+  };
+
+  window.applyDotPreferences = function () {
+    var background = localStorage.getItem("dot-background");
+    if (!backgrounds.includes(background)) background = backgrounds[0];
+
+    var theme = themes[background];
+    var accent = accents[localStorage.getItem("dot-accent")] || theme.accent;
+    document.documentElement.style.setProperty("--theme-base", theme.base);
+    document.documentElement.style.setProperty("--theme-overlay", theme.overlay);
+    document.documentElement.style.setProperty("--theme-surface", theme.surface);
+    document.documentElement.style.setProperty("--theme-surface-strong", theme.surfaceStrong);
+    document.documentElement.style.setProperty("--theme-border", theme.border);
+    document.documentElement.style.setProperty("--theme-navbar", theme.navbar);
+    document.documentElement.style.setProperty("--col", accent);
+    if (document.body) {
+      document.body.style.backgroundImage = "linear-gradient(" + theme.overlay + ", " + theme.overlay + "), url('" + background + "')";
+      document.body.style.backgroundColor = theme.base;
+      document.body.style.backgroundAttachment = "fixed";
+      document.body.style.backgroundPosition = "center";
+      document.body.style.backgroundRepeat = "no-repeat";
+      document.body.style.backgroundSize = "cover";
+    }
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", window.applyDotPreferences, { once: true });
+  } else {
+    window.applyDotPreferences();
+  }
+})();

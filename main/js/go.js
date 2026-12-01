@@ -128,7 +128,7 @@ function uv(url) { // Open Ultraviolet
     loading.querySelectorAll("span")[1].innerText = "heavy server load may cause slowness";
   }, 2500);
   window.setTimeout(function(){
-    loading.querySelectorAll("span")[1].innerHTML = "there might be an error; join our <span style='text-decoration:underline;cursor:pointer;color:rgb(200,200,255);' onclick=\"window.open('https://discord.gg/hFZC5cgsmq', '_blank');\">discord</span> for support";
+    loading.querySelectorAll("span")[1].innerText = "there might be an error; please try again";
   }, 15000);
   window.navigator.serviceWorker.register('./sw.js', {
     scope: __uv$config.prefix

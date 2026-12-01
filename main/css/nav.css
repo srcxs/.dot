@@ -7,7 +7,7 @@
 
 .navbar {
   display: flex; /* flex nav */
-  background-color: rgb(40, 40, 40); /* bkg color */
+  background-color: var(--theme-navbar); /* bkg color */
   position: relative; /* content fits */
   justify-content: space-between; /* text at left and right */
   align-items: center; /* vertical centering */
@@ -25,7 +25,7 @@
   letter-spacing: 0.05rem;
   display: block;
   /*color: rgb(110,140,150);*/
-  color: rgb(90,120,130);
+  color: var(--col);
   margin: 15px;
   margin-left: 5vw;
 }
@@ -35,6 +35,14 @@
   width: auto;
   vertical-align: middle;
   margin-right: 0;
+}
+
+.navbar .pages .nav-icon {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  vertical-align: middle;
+  margin-right: 4px;
 }
 
 .navbar .title:hover {
@@ -127,7 +135,7 @@
   display: none;
   opacity: 0;
   position: absolute;
-  background-color: rgb(45, 45, 45);
+  background-color: var(--theme-surface-strong);
   min-width: 160px;
   box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
   z-index: 1;
@@ -143,7 +151,7 @@
 
 .dropdown-links a:hover {
   color: rgb(215, 215, 215) !important;
-  background-color: rgb(65, 65, 65);
+  background-color: var(--theme-surface);
 }
 
 @keyframes dropdownFadeIn {
@@ -215,7 +223,7 @@
   .pages ul {
     width: 100vw;
     flex-direction: column;
-    background-color: gray;
+    background-color: var(--theme-navbar);
   }
 
   .pages ul li {

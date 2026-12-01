@@ -9,6 +9,7 @@ var customTab = document.querySelectorAll("#detailBtn")[0];
 var cancelBtn = document.querySelector("#removeBtn");
 var openBlank = document.querySelector("#openBlank");
 var openLinks = document.querySelector(".quickies");
+var dropdownLinks = document.querySelector(".dropdown-links");
 
 saveTabCloak(localStorage.getItem("tabCloakTitle"), localStorage.getItem("tabCloakIcon"));
 
@@ -39,20 +40,21 @@ function encodeUrl(str){
 }
 
 function updateLinks() {
+    if (!dropdownLinks) return;
     if(localStorage.getItem("quickLinkDetails") != null) {
         this.links = JSON.parse(localStorage.getItem("quickLinkDetails"));
     } else {return;}
     if(this.links.length == 0) {
-        document.querySelector(".dropdown-links").innerHTML = '<a href="settings.html"><span class="material-symbols-outlined" style="font-size:14px;">add_circle</span>&nbsp;Add links in <span style="text-decoration: underline;">Settings</span></a>';
+        dropdownLinks.innerHTML = '<a href="/apps.html"><span class="material-symbols-outlined" style="font-size:14px;">apps</span>&nbsp;Open Apps</a>';
         return;
     }
-    document.querySelector(".dropdown-links").innerHTML = "";
+    dropdownLinks.innerHTML = "";
     for(var i=0;i<this.links.length;i++){
         this.newLink = document.createElement("a");
         this.newLink.href = "#";
         this.newLink.id = encodeUrl(this.links[i][0]);
         this.newLink.innerText = this.links[i][1];
-        document.querySelector(".dropdown-links").appendChild(this.newLink);
+        dropdownLinks.appendChild(this.newLink);
 
         this.newLink.onclick = function () {
             this.newFrame = document.createElement("iframe");
@@ -105,6 +107,10 @@ openLinks.querySelector(".rm").onclick = function(){
 
 openBlank.onclick = function() {
     var tab = window.open('about:blank', '_blank');
+    if (!tab) {
+        alert("Pop-up blocked. Allow pop-ups for this site in your browser settings, then try again.");
+        return;
+    }
     tab.document.documentElement.innerHTML = '<!DOCTYPE html><html><head><title>' + /*(localStorage.getItem("tabCloakTitle") ? localStorage.getItem("tabCloakTitle") : ".dot")*/'.dot' + '</title><link rel="icon" type="image/png" href="' + /*(localStorage.getItem("tabCloakIcon") ? localStorage.getItem("tabCloakIcon") : window.location.origin + "/favicon.ico")*/window.location.origin + "/favicon.ico" + '"><style>body {margin:0;overflow:hidden}</style></head><body><iframe width="100%" height="100%" src="' + window.location.href + '" frameborder="0"></iframe></body></html>';
     tab.document.close();
 
@@ -149,6 +155,12 @@ for(var i=0;i<allSettings.length;i++){
         if(this.id == "auto_cloak"){
             if(localStorage.getItem(this.id) == "true" && window.top.location.href != "about:blank"){
                 var tab = window.open('about:blank', '_blank');
+                if (!tab) {
+                    this.checked = false;
+                    localStorage.setItem(this.id, false);
+                    alert("Pop-up blocked. Allow pop-ups for this site in your browser settings, then try again.");
+                    return;
+                }
                 tab.document.documentElement.innerHTML = '<!DOCTYPE html><html><head><title>' + /*(localStorage.getItem("tabCloakTitle") ? localStorage.getItem("tabCloakTitle") : ".dot")*/'.dot' + '</title><link rel="icon" type="image/png" href="' + /*(localStorage.getItem("tabCloakIcon") ? localStorage.getItem("tabCloakIcon") : window.location.origin + "/favicon.ico")*/window.location.origin + "/favicon.ico" + '"><style>body {margin:0;overflow:hidden}</style></head><body><iframe width="100%" height="100%" src="' + window.location.href + '" frameborder="0"></iframe></body></html>';
                 tab.document.close();
 
@@ -162,7 +174,7 @@ for(var i=0;i<allSettings.length;i++){
                 updateLinks();
             } else {
                 openLinks.style.display = "none";
-                document.querySelector(".dropdown-links").innerHTML = '<a href="settings.html"><span class="material-symbols-outlined" style="font-size:14px;">add_circle</span>&nbsp;Add links in <span style="text-decoration: underline;">Settings</span></a>';
+                if (dropdownLinks) dropdownLinks.innerHTML = "";
             }
         }
     }

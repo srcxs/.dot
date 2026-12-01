@@ -13,16 +13,9 @@ function usingFirefox(){
 var redirectSite = "https://www.google.com";
 
 if(inFrame() != true && usingFirefox() != true && localStorage.getItem("auto_cloak") == "true" && window.location.pathname != "/") {
-  var tab = window.open('about:blank', '_blank');
-  // Popup blocked
-  if(!tab || tab.closed || typeof tab.closed=='undefined'){
-    console.log("Popup blocked");
-    window.top.location.replace(window.location.origin + '?url=' + window.location.pathname); //changeSrc handles the rest
-  } else { // Finish tab b‍y‍p‍a‍s‍s
-    tab.document.documentElement.innerHTML = '<!DOCTYPE html><html><head><title>' + /*(localStorage.getItem("tabCloakTitle") ? localStorage.getItem("tabCloakTitle") : ".dot")*/'.dot' + '</title><link rel="icon" type="image/png" href="' + /*(localStorage.getItem("tabCloakIcon") ? localStorage.getItem("tabCloakIcon") : window.location.origin + "/favicon.ico")*/window.location.origin + "/favicon.ico" + '"><style>body {margin:0;overflow:hidden}</style></head><body><iframe width="100%" height="100%" src="' + window.location.href + '" frameborder="0"></iframe></body></html>';
-    tab.document.close();
-    window.location.replace(redirectSite);
-  }
+  var appLocation = new URL(window.location.origin + "/");
+  appLocation.searchParams.set("url", window.location.pathname + window.location.search);
+  window.top.location.replace(appLocation.href);
 }
 
 if(localStorage.getItem("anti_close") == "true"){

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content=".dot">
+  <title>.dot - Style</title>
+  <link rel="icon" type="image/png" href="/favicon.ico">
+  <link href="/css/style.css" rel="stylesheet" type="text/css">
+  <link href="/css/nav.css" rel="stylesheet" type="text/css">
+  <link href="/css/launcher.css" rel="stylesheet" type="text/css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="/js/preferences.js"></script>
+</head>
+<body>
+  <navbar class="navbar">
+    <div class="title"><a href="/main.html"><img src="/favicon.ico" alt=".dot">&nbsp;.dot</a></div>
+    <div class="pages">
+      <ul>
+        <li><a href="/apps.html" id="pageHover"><img class="nav-icon" src="/img/apps-button.png" alt="">Apps</a></li>
+        <li><a href="/gams/" id="pageHover"><img class="nav-icon" src="/img/game-button.png" alt="">Games</a></li>
+        <li><a href="/settings.html" id="pageHover"><img class="nav-icon" src="/img/settings.png" alt="">Settings</a></li>
+        <li><a href="/style.html" id="pageHover"><img class="nav-icon" src="/img/styles-button.png" alt="">Style</a></li>
+      </ul>
+      <span class="hamburger"><span class="material-icons" id="menuBtn">menu</span></span>
+    </div>
+  </navbar>
+  <main class="launcher-page">
+    <h1>Style</h1>
+    <section aria-labelledby="accentHeading">
+      <h2 id="accentHeading">Accent color</h2>
+      <div class="accent-grid">
+        <button class="accent-choice" type="button" data-accent="teal" aria-pressed="false">
+          <span class="accent-swatch" style="background:rgb(90,190,190)"></span>Teal
+        </button>
+        <button class="accent-choice" type="button" data-accent="purple" aria-pressed="false">
+          <span class="accent-swatch" style="background:rgb(180,125,235)"></span>Purple
+        </button>
+        <button class="accent-choice" type="button" data-accent="pink" aria-pressed="false">
+          <span class="accent-swatch" style="background:rgb(235,125,180)"></span>Pink
+        </button>
+        <button class="accent-choice" type="button" data-accent="blue" aria-pressed="false">
+          <span class="accent-swatch" style="background:rgb(115,165,235)"></span>Blue
+        </button>
+      </div>
+    </section>
+    <section id="backgrounds" aria-labelledby="backgroundHeading">
+      <h2 id="backgroundHeading">Background</h2>
+      <div class="background-grid">
+        <button class="background-choice" type="button" data-background="/img/background.png" aria-pressed="false">
+          <img src="/img/background.png" alt="">Cherry blossoms
+        </button>
+        <button class="background-choice" type="button" data-background="/img/backgroudn2.png" aria-pressed="false">
+          <img src="/img/backgroudn2.png" alt="">Silver
+        </button>
+        <button class="background-choice" type="button" data-background="/img/background3.png" aria-pressed="false">
+          <img src="/img/background3.png" alt="">Coffee
+        </button>
+        <button class="background-choice" type="button" data-background="/img/background4.png" aria-pressed="false">
+          <img src="/img/background4.png" alt="">Dark blue
+        </button>
+      </div>
+    </section>
+    <button class="btn" type="button" id="resetAppearance">Reset appearance</button>
+  </main>
+  <script src="/js/style.js"></script>
+  <script src="/js/ub/nav.js"></script>
+</body>
+</html>
