@@ -11,6 +11,10 @@ npm start
 
 The server listens on port `3000` by default. Set `PORT` to use another port.
 
+GitHub Pages serves the site pages from the repository root. Shared assets,
+JavaScript, stylesheets, and the game library remain under `main/`; the page
+references use paths such as `/main/img/` and `/main/js/`.
+
 The images supplied for .dot are in [`main/img/`](./main/img/). The chat's
 `circle.svg` and `expand.svg` are from
 [arihant-jain-09/discord-clone](https://github.com/arihant-jain-09/discord-clone)

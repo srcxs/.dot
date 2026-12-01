@@ -1,12 +1,12 @@
 (function () {
   var backgrounds = [
-    "/img/background.png",
-    "/img/backgroudn2.png",
-    "/img/background3.png",
-    "/img/background4.png"
+    "/main/img/background.png",
+    "/main/img/backgroudn2.png",
+    "/main/img/background3.png",
+    "/main/img/background4.png"
   ];
   var themes = {
-    "/img/background.png": {
+    "/main/img/background.png": {
       accent: "rgb(244, 145, 180)",
       base: "#30121e",
       overlay: "rgba(36, 10, 23, 0.48)",
@@ -15,7 +15,7 @@
       border: "rgba(245, 168, 193, 0.55)",
       navbar: "rgba(57, 27, 40, 0.94)"
     },
-    "/img/backgroudn2.png": {
+    "/main/img/backgroudn2.png": {
       accent: "rgb(190, 202, 214)",
       base: "#191c22",
       overlay: "rgba(15, 17, 22, 0.48)",
@@ -24,7 +24,7 @@
       border: "rgba(190, 202, 214, 0.52)",
       navbar: "rgba(35, 38, 44, 0.95)"
     },
-    "/img/background3.png": {
+    "/main/img/background3.png": {
       accent: "rgb(211, 161, 111)",
       base: "#20140e",
       overlay: "rgba(23, 13, 7, 0.54)",
@@ -33,7 +33,7 @@
       border: "rgba(211, 161, 111, 0.52)",
       navbar: "rgba(48, 32, 21, 0.95)"
     },
-    "/img/background4.png": {
+    "/main/img/background4.png": {
       accent: "rgb(115, 165, 235)",
       base: "#071020",
       overlay: "rgba(2, 8, 24, 0.57)",
@@ -66,6 +66,10 @@
 
   window.applyDotPreferences = function () {
     var background = localStorage.getItem("dot-background");
+    if (backgrounds.includes((background || "").replace(/^\/img\//, "/main/img/"))) {
+      background = background.replace(/^\/img\//, "/main/img/");
+      localStorage.setItem("dot-background", background);
+    }
     if (background === "custom-upload") {
       background = readUploadedBackground() || backgrounds[0];
     } else if (!backgrounds.includes(background)) {

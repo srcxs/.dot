@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content=".dot">
+  <title>.dot - Clock</title>
+  <link rel="icon" type="image/png" href="/main/favicon.ico">
+  <link href="/main/css/style.css" rel="stylesheet" type="text/css">
+  <link href="/main/css/nav.css" rel="stylesheet" type="text/css">
+  <link href="/main/css/launcher.css" rel="stylesheet" type="text/css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="/main/js/preferences.js"></script>
+</head>
+<body>
+  <navbar class="navbar">
+    <div class="title"><a href="/main.html"><img src="/main/favicon.ico" alt=".dot">&nbsp;.dot</a></div>
+    <div class="pages">
+      <ul>
+        <li><a href="/apps.html" id="pageHover"><img class="nav-icon" src="/main/img/apps-button.png" alt="">Apps</a></li>
+        <li><a href="/main/gams/" id="pageHover"><img class="nav-icon" src="/main/img/game-button.png" alt="">Games</a></li>
+        <li><a href="/settings.html" id="pageHover"><img class="nav-icon" src="/main/img/settings.png" alt="">Settings</a></li>
+        <li><a href="/style.html" id="pageHover"><img class="nav-icon" src="/main/img/styles-button.png" alt="">Appearances</a></li>
+      </ul>
+      <span class="hamburger"><span class="material-icons" id="menuBtn">menu</span></span>
+    </div>
+  </navbar>
+  <main class="launcher-page">
+    <h1>Clock</h1>
+    <time id="clockDisplay" class="clock-display" aria-live="off">--:--:--</time>
+    <p id="clockDate" class="clock-date"></p>
+  </main>
+  <script src="/main/js/clock.js"></script>
+  <script src="/main/js/ub/nav.js"></script>
+</body>
+</html>

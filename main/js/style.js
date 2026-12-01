@@ -19,7 +19,7 @@
   }
 
   function updateSelected() {
-    var background = localStorage.getItem("dot-background") || "/img/background.png";
+    var background = localStorage.getItem("dot-background") || "/main/img/background.png";
     var accent = localStorage.getItem("dot-accent") || "";
     var customAccent = localStorage.getItem("dot-custom-accent") || "";
     var image = uploadedBackground();

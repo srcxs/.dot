@@ -198,9 +198,9 @@ function saveTabCloak(title, icon) {
 for(var i=0;i<tabPresets.length;i++) {
     tabPresets[i].onclick = function() {
         if(this.id == "Classes") {
-            saveTabCloak(this.id.replace(/_/g, " "), window.location.origin + "/img/classroom16.png");
+            saveTabCloak(this.id.replace(/_/g, " "), window.location.origin + "/main/img/classroom16.png");
         } else if(this.id == "Home_|_Schoology") {
-            saveTabCloak(this.id.replace(/_/g, " "), window.location.origin + "/img/schoology16.png");
+            saveTabCloak(this.id.replace(/_/g, " "), window.location.origin + "/main/img/schoology16.png");
         } else {
             saveTabCloak(this.id.replace(/_/g, " "), this.src);
         }

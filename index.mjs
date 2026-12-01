@@ -5,13 +5,34 @@ const port = process.env.PORT || 3000;
 
 const bare =  createServer('/bare/');
 const serve = new nodeStatic.Server('main/');
+const servePages = new nodeStatic.Server('./');
+const rootPages = new Set([
+  '/',
+  '/index.html',
+  '/404.html',
+  '/main.html',
+  '/apps.html',
+  '/chat.html',
+  '/clock.html',
+  '/gams.html',
+  '/go.html',
+  '/p.html',
+  '/settings.html',
+  '/style.html',
+  '/t.html'
+]);
 const server = http.createServer();
 
 server.on('request', (req, res) => {
   if (bare.shouldRoute(req)) {
     bare.routeRequest(req, res);
   } else {
-    serve.serve(req, res);
+    const pathname = new URL(req.url, 'http://localhost').pathname;
+    if (rootPages.has(pathname) || pathname.startsWith('/main/')) {
+      servePages.serve(req, res);
+    } else {
+      serve.serve(req, res);
+    }
   }
 });
 
