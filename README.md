@@ -1,8 +1,8 @@
 # .dot
 
-.dot is a rebranded fork of [Utopia](https://github.com/UtopiaUnblocker/Utopia).
-The upstream application and its bundled game library are included under the
-GNU Affero General Public License v3.0; see [LICENSE](./LICENSE).
+.dot is a rebranded fork of the upstream application. The application and its
+bundled game library are included under the GNU Affero General Public License
+v3.0; see [LICENSE](./LICENSE).
 
 ## Run locally
 
