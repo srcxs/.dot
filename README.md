@@ -2,10 +2,6 @@
 
 enjoy, and give creds if you steal please.
 
-.dot is made to be the best.
-The bundled game library is included under the GNU Affero General Public License
-v3.0; see [LICENSE](./LICENSE).
-
 ## Run locally
 
 ```sh
