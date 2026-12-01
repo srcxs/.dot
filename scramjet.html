@@ -3,45 +3,75 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>.dot - Scramjet</title>
+  <meta name="author" content=".dot">
+  <title>.dot - Browser</title>
   <link rel="icon" type="image/png" href="/main/favicon.ico">
+  <link href="/main/css/style.css" rel="stylesheet">
+  <link href="/main/css/nav.css" rel="stylesheet">
+  <link href="/main/css/launcher.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
   <link rel="stylesheet" href="/main/css/scramjet.css">
+  <script src="/main/js/preferences.js"></script>
   <script src="/scramjet/scramjet.js"></script>
   <script src="/controller/controller.api.js"></script>
 </head>
-<body>
-  <header class="browser-chrome">
-    <div class="browser-topline">
-      <a class="browser-brand" href="/main.html" aria-label="Return to .dot">
-        <span class="brand-mark">D</span>
-        <span class="brand-name">.dot</span>
-        <span class="brand-engine">SCRAMJET</span>
-      </a>
-      <p id="status" role="status" aria-live="polite">Starting Scramjet…</p>
+<body class="scramjet-page">
+  <navbar class="navbar">
+    <div class="title"><a href="/main.html">
+      <img src="/main/favicon.ico" alt=".dot">&nbsp;.dot
+    </a></div>
+    <div class="pages">
+      <ul>
+        <li><a href="/apps.html" id="pageHover"><img class="nav-icon" src="/main/img/apps-button.png" alt="">Apps</a></li>
+        <li><a href="/main/gams/" id="pageHover"><img class="nav-icon" src="/main/img/game-button.png" alt="">Games</a></li>
+        <li><a href="/settings.html" id="pageHover"><img class="nav-icon" src="/main/img/settings.png" alt="">Settings</a></li>
+        <li><a href="/style.html" id="pageHover"><img class="nav-icon" src="/main/img/styles-button.png" alt="">Appearances</a></li>
+      </ul>
+      <span class="hamburger">
+        <span class="material-icons" id="menuBtn">menu</span>
+      </span>
     </div>
-    <form id="addressForm" class="browser-toolbar">
-      <div class="browser-navigation" aria-label="Page navigation">
-        <button id="back" type="button" aria-label="Back" title="Back">←</button>
-        <button id="forward" type="button" aria-label="Forward" title="Forward">→</button>
-        <button id="reload" type="button" aria-label="Reload" title="Reload">↻</button>
-        <button id="home" type="button" aria-label="Home" title="Home">⌂</button>
+  </navbar>
+  <main class="browser-shell">
+    <header class="browser-chrome">
+      <div class="browser-topline">
+        <div class="browser-heading">
+          <img class="browser-icon" src="/main/img/rh.png" alt="Browser">
+          <div class="browser-title">
+            <h1>Browser</h1>
+            <span>Powered by Scramjet</span>
+          </div>
+        </div>
+        <p id="status" role="status" aria-live="polite">Starting Scramjet…</p>
       </div>
-      <input id="address" type="text" autocomplete="url" spellcheck="false" aria-label="Address or search" placeholder="Enter an address or search">
-      <select id="searchEngine" aria-label="Search engine" title="Search engine">
-        <option value="google">Google</option>
-        <option value="duckduckgo">DuckDuckGo</option>
-        <option value="bing">Bing</option>
-      </select>
-      <button class="go-button" type="submit">Go</button>
-    </form>
-    <div class="browser-connection">
-      <label class="wisp-setting" for="wispServer">Wisp server
-        <select id="wispServer" aria-label="Wisp server"></select>
-      </label>
-      <p id="wispNotice">Use a secure Wisp server you trust. Changing servers reloads this page.</p>
-    </div>
-  </header>
-  <iframe id="browser" title="Scramjet browser"></iframe>
+      <form id="addressForm" class="browser-toolbar">
+        <div class="browser-navigation" aria-label="Page navigation">
+          <button id="back" type="button" aria-label="Back" title="Back">←</button>
+          <button id="forward" type="button" aria-label="Forward" title="Forward">→</button>
+          <button id="reload" type="button" aria-label="Reload" title="Reload">↻</button>
+          <button id="home" type="button" aria-label="Home" title="Home">⌂</button>
+        </div>
+        <input id="address" type="text" autocomplete="url" spellcheck="false" aria-label="Address or search" placeholder="Enter an address or search">
+        <select id="searchEngine" aria-label="Search engine" title="Search engine">
+          <option value="google">Google</option>
+          <option value="duckduckgo">DuckDuckGo</option>
+          <option value="bing">Bing</option>
+        </select>
+        <button class="go-button" type="submit">Go</button>
+      </form>
+      <div class="browser-connection">
+        <label class="wisp-setting" for="wispServer">Wisp server
+          <select id="wispServer" aria-label="Wisp server"></select>
+        </label>
+        <p id="wispNotice">Use a secure Wisp server you trust. Changing servers reloads this page.</p>
+      </div>
+    </header>
+    <iframe id="browser" title="Scramjet browser"></iframe>
+  </main>
+  <script src="/main/js/ub/nav.js"></script>
   <script type="module" src="/main/scramjet-assets/scramjet.js"></script>
 </body>
 </html>
