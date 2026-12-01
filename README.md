@@ -19,11 +19,12 @@ outbound connection policy blocks loopback/private destinations and common
 administrative ports. The server must support WebSocket upgrades.
 
 Ultraviolet and Scramjet are available from the home-page browser engine
-selector. Both require HTTPS in production (localhost is suitable for local
-development). Rammerhead is not enabled because this repository has no
-Rammerhead server URL configured. Vercel's serverless runtime cannot host the
-Bare or Wisp WebSocket backends; deploy the Node server on a host that supports
-persistent WebSocket upgrades to use the proxy engines. See the
+selector; Scramjet is the default, and the selection is remembered on this
+device. Both engines require HTTPS in production (localhost is suitable for
+local development). Rammerhead is not enabled because this repository has no
+Rammerhead client or server URL configured. Vercel's serverless runtime cannot
+host the Bare or Wisp WebSocket backends; deploy the Node server on a host that
+supports persistent WebSocket upgrades to use the proxy engines. See the
 [Scramjet documentation](https://github.com/MercuryWorkshop/scramjet/wiki) for
 upstream integration and troubleshooting notes.
 
@@ -42,7 +43,10 @@ favicon is available.
 
 ## Appearances and settings
 
-The Appearances page combines background and style controls. Uploaded backgrounds accept PNG, JPEG, or WebP images up to 1.5 MB and are stored locally in the browser. Accent color, background dimming, and interface size are saved locally as well. Website navigation does not accept `blob:` or `data:` URLs.
+The Appearances page includes eight built-in backgrounds, background dimming,
+interface size, and a glass effect control. Browser defaults let you choose the
+proxy engine and search provider; settings are saved locally on this device.
+Website navigation does not accept `blob:` or `data:` URLs.
 
 ## Firebase chat setup
 

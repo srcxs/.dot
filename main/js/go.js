@@ -1,6 +1,20 @@
 var search = document.getElementById("search");
 var loading = document.querySelector("#loading");
 var proxyEngine = document.getElementById("proxyEngine");
+var proxyEngineStorageKey = "dot.browserEngine";
+var searchEngines = {
+  google: "https://www.google.com/search",
+  duckduckgo: "https://duckduckgo.com/",
+  bing: "https://www.bing.com/search"
+};
+
+if (proxyEngine) {
+  var savedProxyEngine = localStorage.getItem(proxyEngineStorageKey);
+  proxyEngine.value = savedProxyEngine === "uv" ? "uv" : "scramjet";
+  proxyEngine.addEventListener("change", function () {
+    localStorage.setItem(proxyEngineStorageKey, proxyEngine.value);
+  });
+}
 
 function submitUrl(prx){
   if (search && /\S/.test(search.value)) quickGo(search.value, prx);
@@ -50,7 +64,10 @@ function normalizeUrl(value) {
   if (!input) return "";
   if (!/^[a-z][a-z\d+.-]*:/i.test(input) &&
       !input.includes(".") && !/^localhost(?::\d+)?(?:\/|$)/i.test(input)) {
-    var searchUrl = new URL("https://www.google.com/search");
+    var provider = localStorage.getItem("dot.searchEngine");
+    var searchUrl = new URL(Object.prototype.hasOwnProperty.call(searchEngines, provider)
+      ? searchEngines[provider]
+      : searchEngines.google);
     searchUrl.searchParams.set("q", input);
     return searchUrl.href;
   }

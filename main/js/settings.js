@@ -260,6 +260,9 @@ var backupKeys = [
     "dot-custom-background",
     "dot-overlay",
     "dot-ui-scale",
+    "dot-glass-blur",
+    "dot.browserEngine",
+    "dot.searchEngine",
     "large_icons",
     "quickLinkDetails",
     "quick_links",
@@ -325,8 +328,12 @@ function validateSettingsBackup(backup) {
         });
     }
     if (data["dot-background"] !== undefined &&
-        !["/main/img/background.png", "/main/img/backgroudn2.png", "/main/img/background3.png",
-            "/main/img/background4.png", "custom-upload"].includes(data["dot-background"])) {
+        !["/main/img/bkg1.png", "/main/img/bkg2.png", "/main/img/bkg3.png",
+            "/main/img/bkg4.png", "/main/img/bkg5.png", "/main/img/bkg6.png",
+            "/main/img/bkg7.png", "/main/img/bkg8.png", "/main/img/background.png",
+            "/main/img/backgroudn2.png", "/main/img/background3.png", "/main/img/background4.png",
+            "/main/img/background5.png", "/main/img/background6.png", "/main/img/background7.png",
+            "/main/img/background8.png", "custom-upload"].includes(data["dot-background"])) {
         throw new Error("The backup contains an unsupported background.");
     }
     if (data["dot-accent"] !== undefined &&
@@ -343,6 +350,16 @@ function validateSettingsBackup(backup) {
     if (data["dot-ui-scale"] !== undefined &&
         (!Number.isFinite(Number(data["dot-ui-scale"])) || Number(data["dot-ui-scale"]) < 0.85 || Number(data["dot-ui-scale"]) > 1.2)) {
         throw new Error("The backup contains an invalid interface size.");
+    }
+    if (data["dot-glass-blur"] !== undefined &&
+        (!Number.isFinite(Number(data["dot-glass-blur"])) || Number(data["dot-glass-blur"]) < 0 || Number(data["dot-glass-blur"]) > 16)) {
+        throw new Error("The backup contains an invalid glass effect value.");
+    }
+    if (data["dot.browserEngine"] !== undefined && !["scramjet", "uv"].includes(data["dot.browserEngine"])) {
+        throw new Error("The backup contains an unsupported browser engine.");
+    }
+    if (data["dot.searchEngine"] !== undefined && !["google", "duckduckgo", "bing"].includes(data["dot.searchEngine"])) {
+        throw new Error("The backup contains an unsupported search engine.");
     }
     if (data["dot-custom-background"] !== undefined &&
         !/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+=*$/.test(data["dot-custom-background"])) {

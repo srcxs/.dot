@@ -5,36 +5,42 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>.dot - Scramjet</title>
   <link rel="icon" type="image/png" href="/main/favicon.ico">
-  <style>
-    :root { color-scheme: dark; font-family: system-ui, sans-serif; }
-    * { box-sizing: border-box; }
-    html, body { width: 100%; height: 100%; margin: 0; }
-    body { display: flex; flex-direction: column; background: #101820; color: #e5e7eb; }
-    form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px; background: #101820; }
-    input { flex: 1; min-width: 0; padding: 9px 12px; border: 1px solid #536571; background: #17232c; color: inherit; }
-    button, select { padding: 8px 12px; border: 1px solid #536571; background: #22333f; color: inherit; }
-    button { cursor: pointer; }
-    label { color: #c3d4df; }
-    #wispServer { max-width: min(320px, 100%); }
-    #status { min-height: 0; padding: 0 12px; color: #c3d4df; }
-    #wispNotice { margin: 0; padding: 0 12px 8px; color: #aebec8; font-size: 0.8rem; }
-    #browser { flex: 1; width: 100%; min-height: 0; border: 0; background: white; }
-  </style>
+  <link rel="stylesheet" href="/main/css/scramjet.css">
   <script src="/scramjet/scramjet.js"></script>
   <script src="/controller/controller.api.js"></script>
 </head>
 <body>
-  <form id="addressForm">
-    <input id="address" type="text" autocomplete="url" spellcheck="false" aria-label="Address or search">
-    <label for="wispServer">Wisp server</label>
-    <select id="wispServer" aria-label="Wisp server"></select>
-    <button type="submit">Go</button>
-    <button id="back" type="button" aria-label="Back">Back</button>
-    <button id="forward" type="button" aria-label="Forward">Forward</button>
-    <button id="reload" type="button" aria-label="Reload">Reload</button>
-  </form>
-  <p id="status" role="status" aria-live="polite">Starting Scramjet…</p>
-  <p id="wispNotice">Wisp connections are handled by the selected server. Choose a server you trust. Only secure Wisp endpoints are listed; Bare Server and insecure ws:// endpoints are not compatible here.</p>
+  <header class="browser-chrome">
+    <div class="browser-topline">
+      <a class="browser-brand" href="/main.html" aria-label="Return to .dot">
+        <span class="brand-mark">D</span>
+        <span class="brand-name">.dot</span>
+        <span class="brand-engine">SCRAMJET</span>
+      </a>
+      <p id="status" role="status" aria-live="polite">Starting Scramjet…</p>
+    </div>
+    <form id="addressForm" class="browser-toolbar">
+      <div class="browser-navigation" aria-label="Page navigation">
+        <button id="back" type="button" aria-label="Back" title="Back">←</button>
+        <button id="forward" type="button" aria-label="Forward" title="Forward">→</button>
+        <button id="reload" type="button" aria-label="Reload" title="Reload">↻</button>
+        <button id="home" type="button" aria-label="Home" title="Home">⌂</button>
+      </div>
+      <input id="address" type="text" autocomplete="url" spellcheck="false" aria-label="Address or search" placeholder="Enter an address or search">
+      <select id="searchEngine" aria-label="Search engine" title="Search engine">
+        <option value="google">Google</option>
+        <option value="duckduckgo">DuckDuckGo</option>
+        <option value="bing">Bing</option>
+      </select>
+      <button class="go-button" type="submit">Go</button>
+    </form>
+    <div class="browser-connection">
+      <label class="wisp-setting" for="wispServer">Wisp server
+        <select id="wispServer" aria-label="Wisp server"></select>
+      </label>
+      <p id="wispNotice">Use a secure Wisp server you trust. Changing servers reloads this page.</p>
+    </div>
+  </header>
   <iframe id="browser" title="Scramjet browser"></iframe>
   <script type="module" src="/main/scramjet-assets/scramjet.js"></script>
 </body>

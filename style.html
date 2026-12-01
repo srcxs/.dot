@@ -29,76 +29,41 @@
   </navbar>
   <main class="launcher-page">
     <h1>Appearances</h1>
-    <p class="appearance-intro">Personalize your background, accent, and interface size. Choices are saved on this device.</p>
+    <p class="appearance-intro">Choose a built-in theme and tune your interface and browser defaults. Choices are saved on this device.</p>
     <div class="page-tabs" role="tablist" aria-label="Appearance categories">
       <button class="page-tab" id="appearanceBackgroundTab" type="button" role="tab" aria-selected="true" aria-controls="appearanceBackgroundPanel" data-panel="appearanceBackgroundPanel">Background</button>
-      <button class="page-tab" id="appearanceColorsTab" type="button" role="tab" aria-selected="false" aria-controls="appearanceColorsPanel" data-panel="appearanceColorsPanel" tabindex="-1">Colors</button>
       <button class="page-tab" id="appearanceInterfaceTab" type="button" role="tab" aria-selected="false" aria-controls="appearanceInterfacePanel" data-panel="appearanceInterfacePanel" tabindex="-1">Interface</button>
+      <button class="page-tab" id="appearanceBrowserTab" type="button" role="tab" aria-selected="false" aria-controls="appearanceBrowserPanel" data-panel="appearanceBrowserPanel" tabindex="-1">Browser</button>
     </div>
     <section class="page-tab-panel appearance-panel" id="appearanceBackgroundPanel" role="tabpanel" aria-labelledby="appearanceBackgroundTab">
       <section id="backgrounds" aria-labelledby="backgroundHeading">
         <h2 id="backgroundHeading">Background</h2>
         <div class="background-grid">
-          <button class="background-choice" type="button" data-background="/main/img/background.png" aria-pressed="false">
-            <img src="/main/img/background.png" alt="">Cherry blossoms
+          <button class="background-choice" type="button" data-background="/main/img/bkg1.png" aria-pressed="false">
+            <img src="/main/img/bkg1.png" alt="">Cherry blossoms
           </button>
-          <button class="background-choice" type="button" data-background="/main/img/backgroudn2.png" aria-pressed="false">
-            <img src="/main/img/backgroudn2.png" alt="">Silver
+          <button class="background-choice" type="button" data-background="/main/img/bkg2.png" aria-pressed="false">
+            <img src="/main/img/bkg2.png" alt="">Silver
           </button>
-          <button class="background-choice" type="button" data-background="/main/img/background3.png" aria-pressed="false">
-            <img src="/main/img/background3.png" alt="">Coffee
+          <button class="background-choice" type="button" data-background="/main/img/bkg3.png" aria-pressed="false">
+            <img src="/main/img/bkg3.png" alt="">Coffee
           </button>
-          <button class="background-choice" type="button" data-background="/main/img/background4.png" aria-pressed="false">
-            <img src="/main/img/background4.png" alt="">Dark blue
+          <button class="background-choice" type="button" data-background="/main/img/bkg4.png" aria-pressed="false">
+            <img src="/main/img/bkg4.png" alt="">Dark blue
           </button>
-          <button class="background-choice" type="button" id="customBackgroundChoice" hidden aria-pressed="false">
-            <img id="customBackgroundPreview" alt="">Uploaded background
+          <button class="background-choice" type="button" data-background="/main/img/bkg5.png" aria-pressed="false">
+            <img src="/main/img/bkg5.png" alt="">Downtown Skyline
+          </button>
+          <button class="background-choice" type="button" data-background="/main/img/bkg6.png" aria-pressed="false">
+            <img src="/main/img/bkg6.png" alt="">Warm Neko
+          </button>
+          <button class="background-choice" type="button" data-background="/main/img/bkg7.png" aria-pressed="false">
+            <img src="/main/img/bkg7.png" alt="">Melancholic
+          </button>
+          <button class="background-choice" type="button" data-background="/main/img/bkg8.png" aria-pressed="false">
+            <img src="/main/img/bkg8.png" alt="">Vampiric Mark
           </button>
         </div>
-        <div class="appearance-upload">
-          <label for="backgroundUpload">Upload a background image (PNG, JPEG, or WebP; up to 1.5 MB)</label>
-          <input id="backgroundUpload" type="file" accept="image/png,image/jpeg,image/webp">
-          <button class="btn" type="button" id="removeBackground">Remove uploaded image</button>
-          <p id="backgroundUploadStatus" class="launcher-status" role="status" aria-live="polite"></p>
-        </div>
-      </section>
-    </section>
-    <section class="page-tab-panel appearance-panel" id="appearanceColorsPanel" role="tabpanel" aria-labelledby="appearanceColorsTab" hidden>
-      <section aria-labelledby="accentHeading">
-        <h2 id="accentHeading">Accent color</h2>
-      <div class="accent-grid">
-        <button class="accent-choice" type="button" data-accent="teal" aria-pressed="false">
-          <span class="accent-swatch" style="background:rgb(90,190,190)"></span>Teal
-        </button>
-        <button class="accent-choice" type="button" data-accent="purple" aria-pressed="false">
-          <span class="accent-swatch" style="background:rgb(180,125,235)"></span>Purple
-        </button>
-        <button class="accent-choice" type="button" data-accent="pink" aria-pressed="false">
-          <span class="accent-swatch" style="background:rgb(235,125,180)"></span>Pink
-        </button>
-        <button class="accent-choice" type="button" data-accent="blue" aria-pressed="false">
-          <span class="accent-swatch" style="background:rgb(115,165,235)"></span>Blue
-        </button>
-        <button class="accent-choice" type="button" data-accent="green" aria-pressed="false">
-          <span class="accent-swatch" style="background:rgb(104,190,132)"></span>Green
-        </button>
-        <button class="accent-choice" type="button" data-accent="orange" aria-pressed="false">
-          <span class="accent-swatch" style="background:rgb(239,157,91)"></span>Orange
-        </button>
-        <button class="accent-choice" type="button" data-accent="red" aria-pressed="false">
-          <span class="accent-swatch" style="background:rgb(232,104,110)"></span>Red
-        </button>
-        <button class="accent-choice" type="button" data-accent="yellow" aria-pressed="false">
-          <span class="accent-swatch" style="background:rgb(226,194,94)"></span>Yellow
-        </button>
-        <button class="accent-choice" type="button" data-accent="cyan" aria-pressed="false">
-          <span class="accent-swatch" style="background:rgb(90,190,210)"></span>Cyan
-        </button>
-        <button class="accent-choice" type="button" data-accent="lavender" aria-pressed="false">
-          <span class="accent-swatch" style="background:rgb(167,153,235)"></span>Lavender
-        </button>
-      </div>
-      <label class="appearance-control" for="customAccent">Custom accent <input id="customAccent" type="color" value="#f491b4"></label>
       </section>
     </section>
     <section class="page-tab-panel appearance-panel" id="appearanceInterfacePanel" role="tabpanel" aria-labelledby="appearanceInterfaceTab" hidden>
@@ -108,6 +73,24 @@
         <input id="backgroundOverlay" type="range" min="0" max="80" step="1" value="42">
         <label for="interfaceScale">Interface size <output id="interfaceScaleValue">100%</output></label>
         <input id="interfaceScale" type="range" min="0.85" max="1.2" step="0.05" value="1">
+        <label for="interfaceBlur">Glass effect <output id="interfaceBlurValue">0px</output></label>
+        <input id="interfaceBlur" type="range" min="0" max="16" step="1" value="0">
+      </section>
+    </section>
+    <section class="page-tab-panel appearance-panel" id="appearanceBrowserPanel" role="tabpanel" aria-labelledby="appearanceBrowserTab" hidden>
+      <section class="browser-preferences" aria-labelledby="browserPreferencesHeading">
+        <h2 id="browserPreferencesHeading">Browser defaults</h2>
+        <label for="defaultBrowserEngine">Default browser engine</label>
+        <select id="defaultBrowserEngine">
+          <option value="scramjet">Scramjet</option>
+          <option value="uv">Ultraviolet</option>
+        </select>
+        <label for="defaultSearchEngine">Search with</label>
+        <select id="defaultSearchEngine">
+          <option value="google">Google</option>
+          <option value="duckduckgo">DuckDuckGo</option>
+          <option value="bing">Bing</option>
+        </select>
       </section>
     </section>
     <button class="btn" type="button" id="resetAppearance">Reset appearance</button>

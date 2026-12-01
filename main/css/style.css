@@ -29,7 +29,7 @@ html {
 }
 
 body {
-  background: linear-gradient(var(--theme-overlay), var(--theme-overlay)), url('/main/img/background.png');
+  background: linear-gradient(var(--theme-overlay), var(--theme-overlay)), url('/main/img/bkg1.png');
   width: 100%;
   height: 100%;
   background-attachment: fixed;
@@ -281,6 +281,12 @@ br {
   background: rgba(0, 0, 0, 0.5);
   color: lightgray;
   font: inherit;
+}
+
+#mainContent .proxy-engine-note {
+  margin: -5px auto 12px;
+  color: rgb(170, 170, 170);
+  font-size: 12px;
 }
 
 #mainContent input[type=text]:focus::placeholder, #gamContent input[type=text]:focus::placeholder {

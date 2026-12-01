@@ -7,6 +7,13 @@ const addressInput = document.getElementById("address");
 const browserFrame = document.getElementById("browser");
 const status = document.getElementById("status");
 const wispServerSelect = document.getElementById("wispServer");
+const searchEngineSelect = document.getElementById("searchEngine");
+const searchEngines = {
+  google: { search: "https://www.google.com/search", home: "https://www.google.com/" },
+  duckduckgo: { search: "https://duckduckgo.com/", home: "https://duckduckgo.com/" },
+  bing: { search: "https://www.bing.com/search", home: "https://www.bing.com/" },
+};
+const searchEngineStorageKey = "dot.searchEngine";
 
 const wispServers = [
   { group: "Local", name: "This server", id: "local" },
@@ -82,7 +89,7 @@ function normalizeUrl(value) {
   if (!input) return "";
   if (!/^[a-z][a-z\d+.-]*:/i.test(input) &&
       !input.includes(".") && !/^localhost(?::\d+)?(?:\/|$)/i.test(input)) {
-    const searchUrl = new URL("https://www.google.com/search");
+    const searchUrl = new URL(searchEngines[searchEngineSelect.value].search);
     searchUrl.searchParams.set("q", input);
     return searchUrl.href;
   }
@@ -131,6 +138,12 @@ async function start() {
     throw new Error("The selected Wisp server is unavailable.");
   }
 
+  const savedSearchEngine = localStorage.getItem(searchEngineStorageKey);
+  searchEngineSelect.value = Object.hasOwn(searchEngines, savedSearchEngine) ? savedSearchEngine : "google";
+  searchEngineSelect.addEventListener("change", () => {
+    localStorage.setItem(searchEngineStorageKey, searchEngineSelect.value);
+  });
+
   wispServerSelect.addEventListener("change", () => {
     localStorage.setItem(wispServerStorageKey, wispServerSelect.value);
     const currentUrl = new URL(window.location.href);
@@ -154,7 +167,7 @@ async function start() {
   const frame = controller.createFrame(browserFrame);
   setStatus("Scramjet is ready.");
 
-  const initialUrl = new URLSearchParams(location.search).get("url") || "https://www.google.com/";
+  const initialUrl = new URLSearchParams(location.search).get("url") || searchEngines[searchEngineSelect.value].home;
   addressInput.value = normalizeUrl(initialUrl);
   frame.go(addressInput.value);
 
@@ -176,6 +189,28 @@ async function start() {
   document.getElementById("back").addEventListener("click", () => frame.back());
   document.getElementById("forward").addEventListener("click", () => frame.forward());
   document.getElementById("reload").addEventListener("click", () => frame.reload());
+  document.getElementById("home").addEventListener("click", () => {
+    addressInput.value = searchEngines[searchEngineSelect.value].home;
+    frame.go(addressInput.value);
+    setStatus("Loading…");
+  });
+
+  document.addEventListener("keydown", event => {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "l") {
+      event.preventDefault();
+      addressInput.focus();
+      addressInput.select();
+    } else if (event.altKey && event.key === "ArrowLeft") {
+      event.preventDefault();
+      frame.back();
+    } else if (event.altKey && event.key === "ArrowRight") {
+      event.preventDefault();
+      frame.forward();
+    } else if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "r") {
+      event.preventDefault();
+      frame.reload();
+    }
+  });
 }
 
 start().catch(error => {
