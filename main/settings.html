@@ -47,7 +47,7 @@
         <li><a href="/apps.html" id="pageHover"><img class="nav-icon" src="/img/apps-button.png" alt="">Apps</a></li>
         <li><a href="/gams/" id="pageHover"><img class="nav-icon" src="/img/game-button.png" alt="">Games</a></li>
         <li><a href="#" id="pageHover"><img class="nav-icon" src="/img/settings.png" alt="">Settings</a></li>
-        <li><a href="/style.html" id="pageHover"><img class="nav-icon" src="/img/styles-button.png" alt="">Style</a></li>
+        <li><a href="/style.html" id="pageHover"><img class="nav-icon" src="/img/styles-button.png" alt="">Appearances</a></li>
         <!--<li><a href="/books.html" id="pageHover"><span class="material-symbols-outlined" style="margin-top:-4px;">star</span>&nbsp;Book‍mar‍kl‍ets</a></li>-->
       </ul>
       <span class="hamburger">
@@ -59,8 +59,27 @@
   
   <div class="horizon-center">
     <div id="mainContent">
-        <span class="title" style="color:rgb(65,95,105)">Settings</span><br>
+        <span class="title">Settings</span><br>
+        <h2 class="settings-section-title">General</h2>
         <div class="settings">
+          <div class="setting">
+            <p id="name">Reduce Motion</p>
+            <p>Reduce interface animations and transitions on this device.</p>
+            <input type="checkbox" id="reduce_motion"/><label for="reduce_motion"></label>
+            <p id="saved">Saved!</p>
+          </div>
+          <div class="setting">
+            <p id="name">Extra-large Icons</p>
+            <p>Make launcher and navigation icons easier to see.</p>
+            <input type="checkbox" id="large_icons"/><label for="large_icons"></label>
+            <p id="saved">Saved!</p>
+          </div>
+          <div class="setting">
+            <p id="name">Compact Layout</p>
+            <p>Use tighter spacing for launcher cards and page sections.</p>
+            <input type="checkbox" id="compact_layout"/><label for="compact_layout"></label>
+            <p id="saved">Saved!</p>
+          </div>
           <div class="setting">
             <p id="name">Hidden Mode</p>
             <p>Prevents extensions from seeing what you do. Hides everything you do here from your history when searching.</p>
@@ -104,6 +123,7 @@
             <p id="saved">Saved!</p>
           </div>
         </div>
+        <p class="settings-appearance-link"><a href="/style.html">Customize appearances</a></p>
     </div>
   </div>
   

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content=".dot">
-  <title>.dot - Style</title>
+  <title>.dot - Appearances</title>
   <link rel="icon" type="image/png" href="/favicon.ico">
   <link href="/css/style.css" rel="stylesheet" type="text/css">
   <link href="/css/nav.css" rel="stylesheet" type="text/css">
@@ -22,13 +22,14 @@
         <li><a href="/apps.html" id="pageHover"><img class="nav-icon" src="/img/apps-button.png" alt="">Apps</a></li>
         <li><a href="/gams/" id="pageHover"><img class="nav-icon" src="/img/game-button.png" alt="">Games</a></li>
         <li><a href="/settings.html" id="pageHover"><img class="nav-icon" src="/img/settings.png" alt="">Settings</a></li>
-        <li><a href="/style.html" id="pageHover"><img class="nav-icon" src="/img/styles-button.png" alt="">Style</a></li>
+        <li><a href="/style.html" id="pageHover"><img class="nav-icon" src="/img/styles-button.png" alt="">Appearances</a></li>
       </ul>
       <span class="hamburger"><span class="material-icons" id="menuBtn">menu</span></span>
     </div>
   </navbar>
   <main class="launcher-page">
-    <h1>Style</h1>
+    <h1>Appearances</h1>
+    <p class="appearance-intro">Personalize your background, accent, contrast, and interface size. Choices are saved on this device.</p>
     <section aria-labelledby="accentHeading">
       <h2 id="accentHeading">Accent color</h2>
       <div class="accent-grid">
@@ -44,10 +45,29 @@
         <button class="accent-choice" type="button" data-accent="blue" aria-pressed="false">
           <span class="accent-swatch" style="background:rgb(115,165,235)"></span>Blue
         </button>
+        <button class="accent-choice" type="button" data-accent="green" aria-pressed="false">
+          <span class="accent-swatch" style="background:rgb(104,190,132)"></span>Green
+        </button>
+        <button class="accent-choice" type="button" data-accent="orange" aria-pressed="false">
+          <span class="accent-swatch" style="background:rgb(239,157,91)"></span>Orange
+        </button>
+        <button class="accent-choice" type="button" data-accent="red" aria-pressed="false">
+          <span class="accent-swatch" style="background:rgb(232,104,110)"></span>Red
+        </button>
+        <button class="accent-choice" type="button" data-accent="yellow" aria-pressed="false">
+          <span class="accent-swatch" style="background:rgb(226,194,94)"></span>Yellow
+        </button>
+        <button class="accent-choice" type="button" data-accent="cyan" aria-pressed="false">
+          <span class="accent-swatch" style="background:rgb(90,190,210)"></span>Cyan
+        </button>
+        <button class="accent-choice" type="button" data-accent="lavender" aria-pressed="false">
+          <span class="accent-swatch" style="background:rgb(167,153,235)"></span>Lavender
+        </button>
       </div>
+      <label class="appearance-control" for="customAccent">Custom accent <input id="customAccent" type="color" value="#f491b4"></label>
     </section>
     <section id="backgrounds" aria-labelledby="backgroundHeading">
-      <h2 id="backgroundHeading">Background</h2>
+      <h2 id="backgroundHeading">Backgrounds</h2>
       <div class="background-grid">
         <button class="background-choice" type="button" data-background="/img/background.png" aria-pressed="false">
           <img src="/img/background.png" alt="">Cherry blossoms
@@ -61,7 +81,23 @@
         <button class="background-choice" type="button" data-background="/img/background4.png" aria-pressed="false">
           <img src="/img/background4.png" alt="">Dark blue
         </button>
+        <button class="background-choice" type="button" id="customBackgroundChoice" hidden aria-pressed="false">
+          <img id="customBackgroundPreview" alt="">Uploaded background
+        </button>
       </div>
+      <div class="appearance-upload">
+        <label for="backgroundUpload">Upload a background image (PNG, JPEG, or WebP; up to 1.5 MB)</label>
+        <input id="backgroundUpload" type="file" accept="image/png,image/jpeg,image/webp">
+        <button class="btn" type="button" id="removeBackground">Remove uploaded image</button>
+        <p id="backgroundUploadStatus" class="launcher-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+    <section class="appearance-adjustments" aria-labelledby="adjustmentsHeading">
+      <h2 id="adjustmentsHeading">Fine-tune</h2>
+      <label for="backgroundOverlay">Background dimming <output id="backgroundOverlayValue">42%</output></label>
+      <input id="backgroundOverlay" type="range" min="0" max="80" step="1" value="42">
+      <label for="interfaceScale">Interface size <output id="interfaceScaleValue">100%</output></label>
+      <input id="interfaceScale" type="range" min="0.85" max="1.2" step="0.05" value="1">
     </section>
     <button class="btn" type="button" id="resetAppearance">Reset appearance</button>
   </main>

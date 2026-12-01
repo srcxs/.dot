@@ -9,7 +9,7 @@ npm install
 npm start
 ```
 
-The server listens on port `8080` by default. Set `PORT` to use another port.
+The server listens on port `3000` by default. Set `PORT` to use another port.
 
 ## Appwrite chat setup
 

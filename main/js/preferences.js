@@ -47,24 +47,54 @@
     teal: "rgb(90, 190, 190)",
     purple: "rgb(180, 125, 235)",
     pink: "rgb(235, 125, 180)",
-    blue: "rgb(115, 165, 235)"
+    blue: "rgb(115, 165, 235)",
+    green: "rgb(104, 190, 132)",
+    orange: "rgb(239, 157, 91)",
+    red: "rgb(232, 104, 110)",
+    yellow: "rgb(226, 194, 94)",
+    cyan: "rgb(90, 190, 210)",
+    lavender: "rgb(167, 153, 235)"
   };
+
+  function readUploadedBackground() {
+    var image = localStorage.getItem("dot-custom-background");
+    if (image && /^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+=*$/.test(image)) {
+      return image;
+    }
+    return "";
+  }
 
   window.applyDotPreferences = function () {
     var background = localStorage.getItem("dot-background");
-    if (!backgrounds.includes(background)) background = backgrounds[0];
+    if (background === "custom-upload") {
+      background = readUploadedBackground() || backgrounds[0];
+    } else if (!backgrounds.includes(background)) {
+      background = backgrounds[0];
+    }
 
-    var theme = themes[background];
-    var accent = accents[localStorage.getItem("dot-accent")] || theme.accent;
+    var theme = themes[background] || themes[backgrounds[0]];
+    var customAccent = localStorage.getItem("dot-custom-accent");
+    if (!/^#[0-9a-f]{6}$/i.test(customAccent || "")) customAccent = "";
+    var accent = customAccent || accents[localStorage.getItem("dot-accent")] || theme.accent;
+    var overlay = Number(localStorage.getItem("dot-overlay"));
+    var scale = Number(localStorage.getItem("dot-ui-scale"));
+    if (!Number.isFinite(overlay) || overlay < 0 || overlay > 80) overlay = 42;
+    if (!Number.isFinite(scale) || scale < 0.85 || scale > 1.2) scale = 1;
+    var overlayColor = "rgba(0, 0, 0, " + (overlay / 100) + ")";
+
     document.documentElement.style.setProperty("--theme-base", theme.base);
-    document.documentElement.style.setProperty("--theme-overlay", theme.overlay);
+    document.documentElement.style.setProperty("--theme-overlay", overlayColor);
     document.documentElement.style.setProperty("--theme-surface", theme.surface);
     document.documentElement.style.setProperty("--theme-surface-strong", theme.surfaceStrong);
     document.documentElement.style.setProperty("--theme-border", theme.border);
     document.documentElement.style.setProperty("--theme-navbar", theme.navbar);
     document.documentElement.style.setProperty("--col", accent);
+    document.documentElement.style.setProperty("--ui-scale", scale);
+    document.documentElement.classList.toggle("reduce-motion", localStorage.getItem("reduce_motion") === "true");
+    document.documentElement.classList.toggle("extra-large-icons", localStorage.getItem("large_icons") === "true");
+    document.documentElement.classList.toggle("compact-layout", localStorage.getItem("compact_layout") === "true");
     if (document.body) {
-      document.body.style.backgroundImage = "linear-gradient(" + theme.overlay + ", " + theme.overlay + "), url('" + background + "')";
+      document.body.style.backgroundImage = "linear-gradient(" + overlayColor + ", " + overlayColor + "), url(\"" + background + "\")";
       document.body.style.backgroundColor = theme.base;
       document.body.style.backgroundAttachment = "fixed";
       document.body.style.backgroundPosition = "center";
