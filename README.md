@@ -14,6 +14,8 @@ The server listens on port `3000` by default. Set `PORT` to use another port.
 GitHub Pages serves the site pages from the repository root. Shared assets,
 JavaScript, stylesheets, and the game library remain under `main/`; the page
 references use paths such as `/main/img/` and `/main/js/`.
+The Vercel configuration also bundles the root pages and shared assets with
+the Node server so their requests are served instead of returning empty styles.
 
 The images supplied for .dot are in [`main/img/`](./main/img/). The chat's
 `circle.svg` and `expand.svg` are from
