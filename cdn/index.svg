@@ -1,18 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xhtml="http://www.w3.org/1999/xhtml" viewBox="0 0 1280 720" preserveAspectRatio="none">
   <title>.dot CDN website loader</title>
-<<<<<<< HEAD
   <desc>Loads the .dot single-file portal from GitHub Pages; media assets use raw.githubusercontent.com.</desc>
   <foreignObject x="0" y="0" width="100%" height="100%">
     <xhtml:iframe src="https://srcxs.github.io/cdn/singlefile.html" title=".dot website" style="display:block;width:100%;height:100%;border:0;background:#081d28"></xhtml:iframe>
   </foreignObject>
   <a href="https://srcxs.github.io/" target="_top" aria-label="Open the .dot website directly">
-=======
-  <desc>Loads the .dot website from the deployment root through this CDN-hosted SVG.</desc>
-  <foreignObject x="0" y="0" width="100%" height="100%">
-    <xhtml:iframe src="../" title=".dot website" style="display:block;width:100%;height:100%;border:0;background:#081d28"></xhtml:iframe>
-  </foreignObject>
-  <a href="../" target="_top" aria-label="Open the .dot website directly">
->>>>>>> 00f553d (okay hopefully fixed ai part 2 X created singlefile/cdn)
     <rect x="1130" y="12" width="138" height="38" rx="8" fill="#081d28" fill-opacity=".92"/>
     <text x="1199" y="37" fill="#ffffff" font-family="system-ui,sans-serif" font-size="14" text-anchor="middle">Open .dot</text>
   </a>

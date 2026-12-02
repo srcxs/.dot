@@ -40,10 +40,14 @@ WebSocket proxy backends are not supported there, and its function bundle
 intentionally omits the large game library. GitHub Pages is static-only, so
 server APIs and WebSocket proxy backends are unavailable there.
 
-The CDN loaders in [`cdn/`](./cdn/) assume the site is hosted at the deployment
-root. `cdn/index.svg` embeds that root site; `cdn/singlefile.html` is a
-self-contained HTML loader with a direct-link fallback. Host these files under
-`/cdn/` on the same origin/CDN as the website.
+The single-file portal in [`cdn/singlefile.html`](./cdn/singlefile.html)
+embeds the `main.html` markup, its local CSS, and directly loaded JavaScript;
+images load from the public `srcxs/srcxs.github.io` repository. Rebuild it with
+`npm run build:singlefile`. Its proxy engines and other server-backed features
+still require the Node server. `cdn/index.svg` loads the single-file portal
+through jsDelivr. jsDelivr automatically serves files from this public GitHub
+repository, for example
+`https://gcore.jsdelivr.net/gh/srcxs/srcxs.github.io@main/cdn/index.svg`.
 
 ## Single-file CDN portal
 

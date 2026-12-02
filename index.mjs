@@ -416,7 +416,7 @@ server.on('request', (req, res) => {
           res.end();
         }
       });
-    } else if (rootPages.has(pathname) || pathname.startsWith('/main/')) {
+    } else if (rootPages.has(pathname) || pathname.startsWith('/main/') || pathname.startsWith('/cdn/')) {
       serveStaticResource(servePages, req, res);
     } else {
       serveStaticResource(serve, req, res);
