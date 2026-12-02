@@ -37,6 +37,15 @@ references use paths such as `/main/img/` and `/main/js/`.
 The Vercel configuration also bundles the root pages and shared assets with
 the Node server so their requests are served instead of returning empty styles.
 
+## Single-file CDN portal
+
+`cdn/singlefile.html` embeds the main portal page, its local CSS, and directly
+loaded JavaScript. Images are served from this public repository through
+`raw.githubusercontent.com`. Rebuild the file with `npm run build:singlefile`.
+Proxy engines and other server-backed features still require the Node server.
+`cdn/index.svg` loads the single-file portal through jsDelivr; jsDelivr
+automatically serves files from this public repository.
+
 The images supplied for .dot are in [`main/img/`](./main/img/). The chat's
 `circle.svg` and `expand.svg` are from
 [arihant-jain-09/discord-clone](https://github.com/arihant-jain-09/discord-clone)

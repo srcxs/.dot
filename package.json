@@ -11,6 +11,7 @@
   },
   "scripts": {
     "build:scramjet": "vite build --config vite.scramjet.config.js",
+    "build:singlefile": "node cdn/build-singlefile.mjs",
     "prestart": "npm run build:scramjet",
     "start": "node --env-file-if-exists=.env index.js"
   },

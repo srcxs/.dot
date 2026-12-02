@@ -131,6 +131,26 @@ function startNewChat(starterText = "") {
   return chat;
 }
 
+function getUnavailableBackendMessage() {
+  if (location.hostname === "github.io" || location.hostname.endsWith(".github.io")) {
+    return "Feather AI needs a server API, which GitHub Pages cannot run. Deploy the app on a Node host to use AI.";
+  }
+  return "Feather's AI server is unavailable. This site needs its Node API server to use AI.";
+}
+
+async function readApiResponse(response) {
+  if (response.status === 404) throw new Error(getUnavailableBackendMessage());
+
+  let result;
+  try {
+    result = await response.json();
+  } catch {
+    throw new Error(getUnavailableBackendMessage());
+  }
+  if (!response.ok) throw new Error(result.error || "The AI request failed.");
+  return result;
+}
+
 function updateCommandPopup() {
   const value = promptInput.value.trimStart();
   if (!value.startsWith("/") || value.includes(" ")) {
@@ -191,10 +211,8 @@ function runCommand(name) {
 async function loadModels() {
   try {
     const response = await fetch("/api/ai/models", { cache: "no-store" });
-    const result = await response.json();
-    if (!response.ok || !Array.isArray(result.models)) {
-      throw new Error(result.error || "Could not load AI models.");
-    }
+    const result = await readApiResponse(response);
+    if (!Array.isArray(result.models)) throw new Error("Could not load AI models.");
 
     modelSelect.replaceChildren();
     let activeGroup;
@@ -249,7 +267,9 @@ async function sendMessage(text) {
   }
 
   let chat = getActiveChat();
-  if (!chat) chat = createChat(text.trim());
+  const isNewChat = !chat;
+  const previousTitle = chat?.title;
+  if (!chat) chat = createChat();
   chat.title = chat.messages.length ? chat.title : text.trim().slice(0, 60);
   chat.messages.push({ role: "user", content: text });
   chat.model = modelSelect.value;
@@ -271,8 +291,7 @@ async function sendMessage(text) {
         customInstructions: localStorage.getItem("dot.ai.customInstructions") || "",
       }),
     });
-    const result = await response.json();
-    if (!response.ok) throw new Error(result.error || "The AI request failed.");
+    const result = await readApiResponse(response);
     if (typeof result.reply !== "string" || !result.reply.trim()) {
       throw new Error("The AI service returned an empty response.");
     }
@@ -283,6 +302,13 @@ async function sendMessage(text) {
     status.textContent = "";
   } catch (error) {
     chat.messages.pop();
+    promptInput.value = text;
+    if (isNewChat) {
+      chats = chats.filter(savedChat => savedChat.id !== chat.id);
+      setActiveChat(null);
+    } else {
+      chat.title = previousTitle;
+    }
     persistChats();
     console.error("Feather chat request failed.", error);
     status.textContent = error instanceof Error ? error.message : "The AI request failed.";
@@ -310,8 +336,9 @@ document.getElementById("sidebarToggle").addEventListener("click", event => {
 });
 document.querySelectorAll("[data-starter]").forEach(button => {
   button.addEventListener("click", () => {
-    startNewChat();
-    sendMessage(button.dataset.starter);
+    const starterText = button.dataset.starter || "";
+    promptInput.value = starterText;
+    sendMessage(starterText);
   });
 });
 
