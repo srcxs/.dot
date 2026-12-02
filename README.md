@@ -39,12 +39,12 @@ the Node server so their requests are served instead of returning empty styles.
 
 ## Single-file CDN portal
 
-`cdn/singlefile.html` embeds the main portal page, its local CSS, and directly
-loaded JavaScript. Images are served from this public repository through
-`raw.githubusercontent.com`. Rebuild the file with `npm run build:singlefile`.
-Proxy engines and other server-backed features still require the Node server.
-`cdn/index.svg` loads the single-file portal through jsDelivr; jsDelivr
-automatically serves files from this public repository.
+`cdn/singlefile.html` embeds all site HTML pages and the portal pages' first-party
+CSS and JavaScript. It routes between embedded pages, while game code and media
+load from jsDelivr. Rebuild the file with `npm run build:singlefile`. Server
+APIs and service-worker features still require the Node server. `cdn/index.svg`
+loads the single-file portal through jsDelivr; jsDelivr automatically serves
+files from this public repository.
 
 The images supplied for .dot are in [`main/img/`](./main/img/). The chat's
 `circle.svg` and `expand.svg` are from
