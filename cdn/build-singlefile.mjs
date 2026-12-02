@@ -152,7 +152,7 @@ const html = `<!doctype html>
 </head>
 <body>
   <iframe id="page" title=".dot website"></iframe>
-  <aside id="notice">Single-file portal: all site HTML is embedded; portal CSS/JavaScript is inline. Game code and media load from jsDelivr. Server APIs and service workers need the hosted Node app. <a href="${siteUrl}/" target="_blank" rel="noopener">Open hosted site</a></aside>
+  <aside id="notice">Single-file portal: all site HTML is embedded; portal CSS/JavaScript is inline. Game code and media load from gcore.jsdelivr.net. HTML fetched from gcore is rendered with iframe srcdoc. Server APIs and service workers need the hosted Node app. <a href="${siteUrl}/" target="_blank" rel="noopener">Open hosted site</a></aside>
   <script id="singlefile-pages" type="application/json">${serializedPages}</script>
   <script>
     (function () {

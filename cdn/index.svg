@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xhtml="http://www.w3.org/1999/xhtml" viewBox="0 0 1280 720" preserveAspectRatio="none">
   <title>.dot CDN website loader</title>
-  <desc>Loads the .dot single-file portal from jsDelivr; media assets use raw.githubusercontent.com.</desc>
+  <desc>Fetches the .dot single-file portal from gcore.jsdelivr.net and renders it as an HTML document.</desc>
   <foreignObject x="0" y="0" width="100%" height="100%">
     <xhtml:iframe id="site" srcdoc="&lt;!doctype html&gt;&lt;meta charset='utf-8'&gt;&lt;body style='margin:0;background:#081d28;color:#e8f4f8;font:16px system-ui;display:grid;place-items:center;height:100vh'&gt;Loading .dot…&lt;/body&gt;" title=".dot website" style="display:block;width:100%;height:100%;border:0;background:#081d28"></xhtml:iframe>
     <xhtml:script type="application/javascript"><![CDATA[

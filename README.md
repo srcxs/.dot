@@ -34,17 +34,32 @@ Scramjet dependencies.
 GitHub Pages serves the site pages from the repository root. Shared assets,
 JavaScript, stylesheets, and the game library remain under `main/`; the page
 references use paths such as `/main/img/` and `/main/js/`.
-The Vercel configuration also bundles the root pages and shared assets with
-the Node server so their requests are served instead of returning empty styles.
+Docker, Render, Replit, and Heroku-style deployments run the Node server and
+include the full site. Vercel runs the HTTP handler as a serverless function;
+WebSocket proxy backends are not supported there, and its function bundle
+intentionally omits the large game library. GitHub Pages is static-only, so
+server APIs and WebSocket proxy backends are unavailable there.
+
+The single-file portal in [`cdn/singlefile.html`](./cdn/singlefile.html)
+embeds every site HTML page plus the portal pages' first-party CSS and
+JavaScript. It routes between embedded pages, while game code and media load
+from gcore.jsdelivr.net. Server APIs and service-worker features still require
+the Node server. `cdn/index.svg` loads the single-file portal through gcore.
+gcore serves `.html` files as plain text in some contexts, so the SVG loader
+fetches the bundle and sets it as an iframe `srcdoc` document for the browser
+to parse as HTML. GMShelf game pages are loaded the same way, with their
+relative assets based at gcore. Rebuild it with `npm run build:singlefile`.
+`cdn/index.svg` is available from this public GitHub repository, for example
+`https://gcore.jsdelivr.net/gh/srcxs/srcxs.github.io@main/cdn/index.svg`.
 
 ## Single-file CDN portal
 
-`cdn/singlefile.html` embeds all site HTML pages and the portal pages' first-party
-CSS and JavaScript. It routes between embedded pages, while game code and media
-load from jsDelivr. Rebuild the file with `npm run build:singlefile`. Server
-APIs and service-worker features still require the Node server. `cdn/index.svg`
-loads the single-file portal through jsDelivr; jsDelivr automatically serves
-files from this public repository.
+`cdn/singlefile.html` embeds the main portal page, its local CSS, and directly
+loaded JavaScript. Images and game assets are served from this public repository
+through gcore.jsdelivr.net. Rebuild the file with `npm run build:singlefile`.
+Proxy engines and other server-backed features still require the Node server.
+`cdn/index.svg` fetches the single-file portal from gcore.jsdelivr.net and
+renders it as HTML inside an iframe.
 
 The images supplied for .dot are in [`main/img/`](./main/img/). The chat's
 `circle.svg` and `expand.svg` are from

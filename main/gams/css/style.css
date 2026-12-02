@@ -131,6 +131,87 @@
   line-height: 1.4;
 }
 
+#gmshelfCatalog {
+  grid-column: 1 / -1;
+  margin-top: 30px;
+  text-align: left;
+}
+
+#gmshelfCatalog > h2,
+.gmshelf-repository h3 {
+  color: var(--col);
+}
+
+#gmshelfCatalog > h2 {
+  margin-bottom: 8px;
+  font-size: 1.6rem;
+}
+
+#gmshelfStatus,
+.gmshelf-repository-status {
+  color: #ddd;
+}
+
+.gmshelf-repository {
+  margin-top: 24px;
+}
+
+.gmshelf-repository h3 {
+  margin: 0 0 12px;
+  font-size: 1.2rem;
+}
+
+.gmshelf-repository h3 a {
+  color: inherit;
+}
+
+.gmshelf-games {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr));
+  gap: 14px;
+}
+
+#gamContent .gmshelf-game-card {
+  display: flex;
+  min-width: 0;
+  min-height: 112px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+  margin: 0;
+  padding: 14px;
+  overflow: hidden;
+  border: 1px solid var(--theme-border);
+  border-radius: 13px;
+  background: var(--theme-surface);
+  color: #f2f2f2;
+  text-align: left;
+  text-decoration: none;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+#gamContent .gmshelf-game-card:hover,
+#gamContent .gmshelf-game-card:focus-visible {
+  border-color: var(--col);
+  background: var(--theme-surface-strong);
+  transform: translateY(-2px);
+  outline: 2px solid var(--col);
+  outline-offset: 2px;
+}
+
+.gmshelf-cover {
+  width: 100%;
+  max-height: 112px;
+  aspect-ratio: 16 / 9;
+  border-radius: 7px;
+  background: var(--theme-surface-strong);
+  object-fit: cover;
+}
+
+#gamContent .gmshelf-game-card[hidden] {
+  display: none;
+}
+
 @media (max-width: 520px) {
   .games-page {
     padding: 26px 14px 40px;
@@ -144,5 +225,10 @@
   #gamContent #glist .game-card {
     min-height: 100px;
     padding: 12px;
+  }
+
+  .gmshelf-games {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 155px), 1fr));
+    gap: 10px;
   }
 }
