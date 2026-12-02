@@ -6,7 +6,7 @@
     <xhtml:script type="application/javascript"><![CDATA[
       (async function () {
         var iframe = document.getElementById("site");
-        var url = "https://gcore.jsdelivr.net/gh/srcxs/srcxs.github.io@b02906aed70a643dd31791dfacbf424f327120f8/cdn/singlefile.html";
+        var url = "https://gcore.jsdelivr.net/gh/srcxs/srcxs.github.io@8a068d4bc5e1fb691738e9fea1cc547f7a140928/cdn/singlefile.html";
         try {
           var response = await fetch(url);
           if (!response.ok) throw new Error("CDN returned HTTP " + response.status);
