@@ -190,7 +190,7 @@ function runCommand(name) {
 
 async function loadModels() {
   try {
-    const response = await fetch("/api/ai/models");
+    const response = await fetch("/api/ai/models", { cache: "no-store" });
     const result = await response.json();
     if (!response.ok || !Array.isArray(result.models)) {
       throw new Error(result.error || "Could not load AI models.");

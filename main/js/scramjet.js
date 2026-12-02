@@ -1,6 +1,6 @@
 import { defaultConfigDev } from "@mercuryworkshop/scramjet";
 import { Controller } from "@mercuryworkshop/scramjet-controller";
-import EpoxyTransport from "@mercuryworkshop/epoxy-transport";
+import EpoxyTransport from "./epoxy-transport.js";
 
 const addressForm = document.getElementById("addressForm");
 const addressInput = document.getElementById("address");

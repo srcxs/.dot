@@ -3,6 +3,7 @@ import { controllerPath } from "@mercuryworkshop/scramjet-controller/path";
 import { scramjetPath } from "@mercuryworkshop/scramjet/path";
 
 export default {
+  base: "/main/scramjet-assets/",
   plugins: [
     viteStaticCopy({
       structured: false,
@@ -12,7 +13,6 @@ export default {
         { src: `${controllerPath}/controller.api.js`, dest: "controller" },
         { src: `${controllerPath}/controller.inject.js`, dest: "controller" },
         { src: `${controllerPath}/controller.sw.js`, dest: "controller" },
-        { src: "node_modules/@mercuryworkshop/epoxy-tls/full/epoxy.wasm", dest: "." },
       ],
     }),
   ],

@@ -125,8 +125,25 @@ function getDefaultAiModel(availableModels = aiChatModels.map(model => model.id)
 }
 
 function sendJson(res, status, payload) {
-  res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8' });
+  res.writeHead(status, {
+    'Cache-Control': 'no-store',
+    'Content-Type': 'application/json; charset=utf-8',
+  });
   res.end(JSON.stringify(payload));
+}
+
+function serveStaticResource(staticServer, req, res) {
+  staticServer.serve(req, res, (error, result) => {
+    const outcome = error || result;
+    if (!outcome || outcome.status < 400) return;
+    if (res.headersSent) {
+      res.destroy();
+      return;
+    }
+
+    res.writeHead(outcome.status, outcome.headers || {});
+    res.end();
+  });
 }
 
 class AiRequestError extends Error {
@@ -394,9 +411,9 @@ server.on('request', (req, res) => {
         }
       });
     } else if (rootPages.has(pathname) || pathname.startsWith('/main/')) {
-      servePages.serve(req, res);
+      serveStaticResource(servePages, req, res);
     } else {
-      serve.serve(req, res);
+      serveStaticResource(serve, req, res);
     }
   }
 });
