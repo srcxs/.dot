@@ -5,7 +5,7 @@
         "src": "index.js",
         "use": "@vercel/node",
         "config": {
-            "includeFiles": "{*.html,*.js,main/css/**,main/js/**,main/img/**,main/uv/**,main/scramjet-assets/**,main/favicon.ico}"
+            "includeFiles": "{*.html,*.js,*.mjs,cdn/**,main/css/**,main/js/**,main/img/**,main/uv/**,main/scramjet-assets/**,main/favicon.ico}"
         }
     }],
     "routes": [{

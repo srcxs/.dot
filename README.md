@@ -34,8 +34,16 @@ Scramjet dependencies.
 GitHub Pages serves the site pages from the repository root. Shared assets,
 JavaScript, stylesheets, and the game library remain under `main/`; the page
 references use paths such as `/main/img/` and `/main/js/`.
-The Vercel configuration also bundles the root pages and shared assets with
-the Node server so their requests are served instead of returning empty styles.
+Docker, Render, Replit, and Heroku-style deployments run the Node server and
+include the full site. Vercel runs the HTTP handler as a serverless function;
+WebSocket proxy backends are not supported there, and its function bundle
+intentionally omits the large game library. GitHub Pages is static-only, so
+server APIs and WebSocket proxy backends are unavailable there.
+
+The CDN loaders in [`cdn/`](./cdn/) assume the site is hosted at the deployment
+root. `cdn/index.svg` embeds that root site; `cdn/singlefile.html` is a
+self-contained HTML loader with a direct-link fallback. Host these files under
+`/cdn/` on the same origin/CDN as the website.
 
 ## Single-file CDN portal
 

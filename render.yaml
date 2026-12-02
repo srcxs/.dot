@@ -1,5 +1,6 @@
 services:
   - type: web
-    name: math
+    name: dot-web
     env: docker
     plan: free
+    healthCheckPath: /healthz

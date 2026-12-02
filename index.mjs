@@ -394,6 +394,12 @@ server.on('request', (req, res) => {
     return;
   }
 
+  if (pathname === '/healthz' && req.method === 'GET') {
+    res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' });
+    res.end('ok');
+    return;
+  }
+
   if (bare.shouldRoute(req)) {
     bare.routeRequest(req, res);
   } else {
@@ -417,6 +423,10 @@ server.on('request', (req, res) => {
     }
   }
 });
+
+export default function handleRequest(req, res) {
+  server.emit('request', req, res);
+}
 
 server.on('upgrade', (req, socket, head) => {
   const pathname = new URL(req.url, 'http://localhost').pathname;
@@ -444,6 +454,8 @@ if (process.env.VERCEL !== '1') {
   await wispServer.listen();
 }
 
-server.listen({ port }, () => {
-  console.log(`Listening on http://localhost:${port}`);
-});
+if (process.env.VERCEL !== '1') {
+  server.listen({ port }, () => {
+    console.log(`Listening on http://localhost:${port}`);
+  });
+}

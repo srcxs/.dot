@@ -1,3 +1,9 @@
 {
-    "name": "dot-web"
+  "name": "dot-web",
+  "stack": "heroku-24",
+  "buildpacks": [
+    {
+      "url": "heroku/nodejs"
+    }
+  ]
 }
