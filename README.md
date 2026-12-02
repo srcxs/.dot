@@ -49,8 +49,11 @@ gcore serves `.html` files as plain text in some contexts, so the SVG loader
 fetches the bundle and sets it as an iframe `srcdoc` document for the browser
 to parse as HTML. GMShelf game pages are loaded the same way, with their
 relative assets based at gcore. Rebuild it with `npm run build:singlefile`.
-`cdn/index.svg` is available from this public GitHub repository, for example
-`https://gcore.jsdelivr.net/gh/srcxs/srcxs.github.io@main/cdn/index.svg`.
+Open `https://srcxs.github.io/cdn/index.svg` for the latest loader, or use its
+immutable CDN URL:
+`https://gcore.jsdelivr.net/gh/srcxs/srcxs.github.io@d441db607d89863866cb9d042c5e99f0cda7a44a/cdn/index.svg`.
+The immutable bundle is available at
+`https://gcore.jsdelivr.net/gh/srcxs/srcxs.github.io@8a068d4bc5e1fb691738e9fea1cc547f7a140928/cdn/singlefile.html`.
 
 ## Single-file CDN portal
 
