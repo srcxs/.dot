@@ -170,23 +170,24 @@ function addCatalogGame(repository, game, container) {
   card.dataset.gameUrl = gameUrl;
   card.dataset.name = game.name.trim();
 
+  var cover;
   if (typeof game.img === "string" && game.img !== "/img/placeholder.png") {
     var imageUrl = getCatalogUrl(repository, game.img);
     if (imageUrl) {
-      var image = document.createElement("img");
-      image.className = "gmshelf-cover";
-      image.src = imageUrl;
-      image.alt = "";
-      image.loading = "lazy";
-      image.decoding = "async";
-      image.referrerPolicy = "no-referrer";
-      image.addEventListener("error", function () { image.remove(); }, { once: true });
-      card.append(image);
+      cover = document.createElement("img");
+      cover.className = "gmshelf-cover";
+      cover.src = imageUrl;
+      cover.alt = "";
+      cover.loading = "lazy";
+      cover.decoding = "async";
+      cover.referrerPolicy = "no-referrer";
+      cover.addEventListener("error", function () { cover.remove(); }, { once: true });
     }
   }
 
   container.append(card);
   decorateGameLink(card, "Game from the " + repository.name + " collection. Served by gcore.jsdelivr.net.");
+  if (cover) card.prepend(cover);
   card.classList.remove("game-card");
   card.classList.add("gmshelf-game-card");
   card.dataset.gameUrl = gameUrl;
