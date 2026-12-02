@@ -7,12 +7,10 @@ const modelSelect = document.getElementById("aiModel");
 const modelStorageKey = "dot.ai.model";
 const chatsStorageKey = "dot.ai.chats";
 const activeChatStorageKey = "dot.ai.activeChat";
-const customInstructionsKey = "dot.ai.customInstructions";
 const workspace = document.getElementById("aiWorkspace");
 const welcome = document.getElementById("aiWelcome");
 const historyList = document.getElementById("chatHistory");
 const commandPopup = document.getElementById("aiCommands");
-const sidebar = document.getElementById("aiSidebar");
 const commands = [
   { name: "new", description: "Start a new chat" },
   { name: "clear", description: "Clear this conversation" },
@@ -312,7 +310,8 @@ document.getElementById("sidebarToggle").addEventListener("click", event => {
 });
 document.querySelectorAll("[data-starter]").forEach(button => {
   button.addEventListener("click", () => {
-    startNewChat(button.dataset.starter);
+    startNewChat();
+    sendMessage(button.dataset.starter);
   });
 });
 

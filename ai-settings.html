@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content=".dot">
+  <title>Feather settings</title>
+  <link rel="icon" type="image/png" href="/main/favicon.ico">
+  <link href="/main/css/style.css" rel="stylesheet">
+  <link href="/main/css/nav.css" rel="stylesheet">
+  <link href="/main/css/launcher.css" rel="stylesheet">
+  <link rel="stylesheet" href="/main/css/ai.css">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <script src="/main/js/preferences.js"></script>
+</head>
+<body>
+  <navbar class="navbar">
+    <div class="title"><a href="/main.html"><img src="/main/favicon.ico" alt=".dot">&nbsp;.dot</a></div>
+    <div class="pages">
+      <ul>
+        <li><a href="/apps.html" id="pageHover"><img class="nav-icon" src="/main/img/apps-button.png" alt="">Apps</a></li>
+        <li><a href="/main/gams/" id="pageHover"><img class="nav-icon" src="/main/img/game-button.png" alt="">Games</a></li>
+        <li><a href="/settings.html" id="pageHover"><img class="nav-icon" src="/main/img/settings.png" alt="">Settings</a></li>
+        <li><a href="/style.html" id="pageHover"><img class="nav-icon" src="/main/img/styles-button.png" alt="">Appearances</a></li>
+      </ul>
+      <span class="hamburger"><span class="material-icons" id="menuBtn">menu</span></span>
+    </div>
+  </navbar>
+  <main class="ai-settings-page">
+    <h1>Feather settings</h1>
+    <p>Personalize Feather’s response style and chat appearance. These preferences are saved in this browser.</p>
+    <form id="aiSettingsForm" class="ai-settings-form">
+      <label for="aiCustomInstructions">Custom instructions
+        <textarea id="aiCustomInstructions" maxlength="2000" rows="6" placeholder="For example: explain code step by step and keep answers concise."></textarea>
+      </label>
+      <p class="ai-settings-help">These preferences are added to Feather’s base instructions and cannot override its safety guidance.</p>
+      <label for="aiTheme">Chat appearance
+        <select id="aiTheme">
+          <option value="midnight">Midnight</option>
+          <option value="rose">Rose</option>
+          <option value="ocean">Ocean</option>
+          <option value="forest">Forest</option>
+        </select>
+      </label>
+      <label for="aiTextSize">Message text size
+        <select id="aiTextSize">
+          <option value="normal">Normal</option>
+          <option value="large">Large</option>
+        </select>
+      </label>
+      <button type="submit">Save settings</button>
+      <p id="aiSettingsStatus" role="status" aria-live="polite"></p>
+    </form>
+    <p><a href="/ai.html">Back to Feather chat</a></p>
+  </main>
+  <script src="/main/js/ai-settings.js"></script>
+  <script src="/main/js/ub/nav.js"></script>
+</body>
+</html>

@@ -62,7 +62,6 @@ const aiModels = [
   { id: 'openai/gpt-oss-20b', chat: true },
   { id: 'qwen/qwen3-32b', chat: true },
   { id: 'qwen/qwen3.8-27b', chat: true },
-  { id: 'qwen/qwen3.8-27b', chat: true },
   { id: 'canopylabs/orpheus-arabic-saudi', chat: false, group: 'Audio / voice (not available in text chat)' },
   { id: 'canopylabs/orpheus-v1-english', chat: false, group: 'Audio / voice (not available in text chat)' },
   { id: 'whisper-large-v3', chat: false, group: 'Audio / voice (not available in text chat)' },
