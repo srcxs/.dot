@@ -41,22 +41,28 @@ intentionally omits the large game library. GitHub Pages is static-only, so
 server APIs and WebSocket proxy backends are unavailable there.
 
 The single-file portal in [`cdn/singlefile.html`](./cdn/singlefile.html)
-embeds the `main.html` markup, its local CSS, and directly loaded JavaScript;
-images load from the public `srcxs/srcxs.github.io` repository. Rebuild it with
-`npm run build:singlefile`. Its proxy engines and other server-backed features
-still require the Node server. `cdn/index.svg` loads the single-file portal
-through jsDelivr. jsDelivr automatically serves files from this public GitHub
-repository, for example
-`https://gcore.jsdelivr.net/gh/srcxs/srcxs.github.io@main/cdn/index.svg`.
+embeds every site HTML page plus the portal pages' first-party CSS and
+JavaScript. It routes between embedded pages, while game code and media load
+from gcore.jsdelivr.net. Server APIs and service-worker features still require
+the Node server. `cdn/index.svg` loads the single-file portal through gcore.
+gcore serves `.html` files as plain text in some contexts, so the SVG loader
+fetches the bundle and sets it as an iframe `srcdoc` document for the browser
+to parse as HTML. GMShelf game pages are loaded the same way, with their
+relative assets based at gcore. Rebuild it with `npm run build:singlefile`.
+Open `https://srcxs.github.io/cdn/index.svg` for the latest loader, or use its
+immutable CDN URL:
+`https://gcore.jsdelivr.net/gh/srcxs/srcxs.github.io@d441db607d89863866cb9d042c5e99f0cda7a44a/cdn/index.svg`.
+The immutable bundle is available at
+`https://gcore.jsdelivr.net/gh/srcxs/srcxs.github.io@8a068d4bc5e1fb691738e9fea1cc547f7a140928/cdn/singlefile.html`.
 
 ## Single-file CDN portal
 
 `cdn/singlefile.html` embeds the main portal page, its local CSS, and directly
-loaded JavaScript. Images are served from this public repository through
-`raw.githubusercontent.com`. Rebuild the file with `npm run build:singlefile`.
+loaded JavaScript. Images and game assets are served from this public repository
+through gcore.jsdelivr.net. Rebuild the file with `npm run build:singlefile`.
 Proxy engines and other server-backed features still require the Node server.
-`cdn/index.svg` loads the single-file portal through jsDelivr; jsDelivr
-automatically serves files from this public repository.
+`cdn/index.svg` fetches the single-file portal from gcore.jsdelivr.net and
+renders it as HTML inside an iframe.
 
 The images supplied for .dot are in [`main/img/`](./main/img/). The chat's
 `circle.svg` and `expand.svg` are from
