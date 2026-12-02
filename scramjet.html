@@ -15,8 +15,8 @@
   <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
   <link rel="stylesheet" href="/main/css/scramjet.css">
   <script src="/main/js/preferences.js"></script>
-  <script src="/scramjet/scramjet.js"></script>
-  <script src="/controller/controller.api.js"></script>
+  <script src="/main/scramjet-assets/scramjet/scramjet.js"></script>
+  <script src="/main/scramjet-assets/controller/controller.api.js"></script>
 </head>
 <body class="scramjet-page">
   <navbar class="navbar">
@@ -72,6 +72,13 @@
     <iframe id="browser" title="Scramjet browser"></iframe>
   </main>
   <script src="/main/js/ub/nav.js"></script>
+  <script>
+    window.addEventListener("error", function (event) {
+      if (event.target === document.querySelector('script[type="module"]')) {
+        document.getElementById("status").textContent = "Scramjet browser assets failed to load. Reload the page and try again.";
+      }
+    }, true);
+  </script>
   <script type="module" src="/main/scramjet-assets/scramjet.js"></script>
 </body>
 </html>

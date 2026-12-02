@@ -7,8 +7,11 @@ export default {
     viteStaticCopy({
       structured: false,
       targets: [
-        { src: `${scramjetPath}/*`, dest: "scramjet" },
-        { src: `${controllerPath}/*`, dest: "controller" },
+        { src: `${scramjetPath}/scramjet.js`, dest: "scramjet" },
+        { src: `${scramjetPath}/scramjet.wasm`, dest: "scramjet" },
+        { src: `${controllerPath}/controller.api.js`, dest: "controller" },
+        { src: `${controllerPath}/controller.inject.js`, dest: "controller" },
+        { src: `${controllerPath}/controller.sw.js`, dest: "controller" },
         { src: "node_modules/@mercuryworkshop/epoxy-tls/full/epoxy.wasm", dest: "." },
       ],
     }),

@@ -27,6 +27,9 @@ host the Bare or Wisp WebSocket backends; deploy the Node server on a host that
 supports persistent WebSocket upgrades to use the proxy engines. See the
 [Scramjet documentation](https://github.com/MercuryWorkshop/scramjet/wiki) for
 upstream integration and troubleshooting notes.
+GitHub Pages serves the checked-in Scramjet runtime from
+`main/scramjet-assets/`; rebuild it with `npm run build:scramjet` when updating
+Scramjet dependencies.
 
 GitHub Pages serves the site pages from the repository root. Shared assets,
 JavaScript, stylesheets, and the game library remain under `main/`; the page

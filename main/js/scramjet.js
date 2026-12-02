@@ -14,6 +14,13 @@ const searchEngines = {
   bing: { search: "https://www.bing.com/search", home: "https://www.bing.com/" },
 };
 const searchEngineStorageKey = "dot.searchEngine";
+const assetRoot = "/main/scramjet-assets";
+const scramjetConfig = {
+  ...defaultConfigDev,
+  scramjetPath: `${assetRoot}/scramjet/scramjet.js`,
+  injectPath: `${assetRoot}/controller/controller.inject.js`,
+  wasmPath: `${assetRoot}/scramjet/scramjet.wasm`,
+};
 
 const wispServers = [
   { group: "Local", name: "This server", id: "local" },
@@ -160,7 +167,7 @@ async function start() {
   const controller = new Controller({
     serviceworker,
     transport: new EpoxyTransport({ wisp: wispUrl }),
-    scramjetConfig: defaultConfigDev,
+    scramjetConfig,
   });
   await controller.wait();
 
