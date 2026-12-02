@@ -1,8 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xhtml="http://www.w3.org/1999/xhtml" viewBox="0 0 1280 720" preserveAspectRatio="none">
   <title>.dot CDN website loader</title>
-  <desc>Loads the .dot single-file portal from GitHub Pages; media assets use raw.githubusercontent.com.</desc>
+  <desc>Loads the .dot single-file portal from jsDelivr; media assets use raw.githubusercontent.com.</desc>
   <foreignObject x="0" y="0" width="100%" height="100%">
-    <xhtml:iframe src="https://srcxs.github.io/cdn/singlefile.html" title=".dot website" style="display:block;width:100%;height:100%;border:0;background:#081d28"></xhtml:iframe>
+    <xhtml:iframe id="site" srcdoc="&lt;!doctype html&gt;&lt;meta charset='utf-8'&gt;&lt;body style='margin:0;background:#081d28;color:#e8f4f8;font:16px system-ui;display:grid;place-items:center;height:100vh'&gt;Loading .dot…&lt;/body&gt;" title=".dot website" style="display:block;width:100%;height:100%;border:0;background:#081d28"></xhtml:iframe>
+    <xhtml:script type="application/javascript"><![CDATA[
+      (async function () {
+        var iframe = document.getElementById("site");
+        var url = "https://gcore.jsdelivr.net/gh/srcxs/srcxs.github.io@main/cdn/singlefile.html";
+        try {
+          var response = await fetch(url);
+          if (!response.ok) throw new Error("CDN returned HTTP " + response.status);
+          iframe.srcdoc = await response.text();
+        } catch (error) {
+          console.error("Could not load the .dot CDN portal.", error);
+          iframe.srcdoc = "<!doctype html><meta charset='utf-8'><body style='margin:0;background:#081d28;color:#e8f4f8;font:16px system-ui;display:grid;place-items:center;height:100vh'><p>Could not load the CDN portal. <a style='color:#8edcff' href='https://srcxs.github.io/cdn/singlefile.html'>Open it on GitHub Pages</a>.</p></body>";
+        }
+      })();
+    ]]></xhtml:script>
   </foreignObject>
   <a href="https://srcxs.github.io/" target="_top" aria-label="Open the .dot website directly">
     <rect x="1130" y="12" width="138" height="38" rx="8" fill="#081d28" fill-opacity=".92"/>
