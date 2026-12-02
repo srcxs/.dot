@@ -5,7 +5,7 @@ import path from "node:path";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const outputPath = path.join(root, "cdn/singlefile.html");
 const siteUrl = "https://srcxs.github.io";
-const assetUrl = "https://gcore.jsdelivr.net/gh/srcxs/srcxs.github.io@600bc99594c1aa4d97650b8f3cf45c3bec52f615";
+const assetUrl = "https://gcore.jsdelivr.net/gh/srcxs/srcxs.github.io@33d4a50c6a344594631f6f7c5796dfba09f96d45";
 const inlineScriptLimit = 100_000;
 
 async function findHtmlFiles(directory, relativeDirectory = "") {
