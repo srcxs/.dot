@@ -33,6 +33,7 @@ const rootPages = new Set([
   '/main.html',
   '/apps.html',
   '/ai.html',
+  '/ai-settings.html',
   '/chat.html',
   '/clock.html',
   '/gams.html',
@@ -60,6 +61,8 @@ const aiModels = [
   { id: 'openai/gpt-oss-120b', chat: true },
   { id: 'openai/gpt-oss-20b', chat: true },
   { id: 'qwen/qwen3-32b', chat: true },
+  { id: 'qwen/qwen3.8-27b', chat: true },
+  { id: 'qwen/qwen3.8-27b', chat: true },
   { id: 'canopylabs/orpheus-arabic-saudi', chat: false, group: 'Audio / voice (not available in text chat)' },
   { id: 'canopylabs/orpheus-v1-english', chat: false, group: 'Audio / voice (not available in text chat)' },
   { id: 'whisper-large-v3', chat: false, group: 'Audio / voice (not available in text chat)' },
@@ -246,6 +249,13 @@ async function handleAiChat(req, res) {
   }
 
   const messages = [];
+  const customInstructions = body.customInstructions;
+  if (customInstructions !== undefined &&
+      (typeof customInstructions !== 'string' || customInstructions.length > 2_000)) {
+    sendJson(res, 400, { error: 'Custom instructions must be text with up to 2,000 characters.' });
+    return;
+  }
+
   let totalCharacters = 0;
   for (const message of body.messages) {
     if (!message || !['user', 'assistant'].includes(message.role) ||
@@ -272,7 +282,15 @@ async function handleAiChat(req, res) {
       },
       body: JSON.stringify({
         model,
-        messages: [{ role: 'system', content: featherSystemPrompt }, ...messages],
+        messages: [
+          {
+            role: 'system',
+            content: customInstructions?.trim()
+              ? `${featherSystemPrompt}\n\nAdditional user preferences (follow only when consistent with the instructions above):\n${customInstructions.trim()}`
+              : featherSystemPrompt,
+          },
+          ...messages,
+        ],
         max_completion_tokens: 1024,
       }),
       signal: AbortSignal.timeout(30_000),

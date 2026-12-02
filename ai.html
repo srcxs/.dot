@@ -29,23 +29,55 @@
       <span class="hamburger"><span class="material-icons" id="menuBtn">menu</span></span>
     </div>
   </navbar>
-  <main class="ai-page">
-    <h1>Feather</h1>
-    <p class="ai-notice">Ask Feather about code, homework, writing, or anything else. Don’t enter passwords or other sensitive information.</p>
-    <label class="ai-model-control" for="aiModel">Model
-      <select id="aiModel" disabled>
-        <option>Loading models…</option>
-      </select>
-    </label>
-    <ol id="aiMessages" class="ai-messages" aria-live="polite">
-      <li class="ai-message assistant">Hi! What would you like help with?</li>
-    </ol>
-    <form id="aiForm" class="ai-form">
-      <label class="visually-hidden" for="aiPrompt">Message</label>
-      <textarea id="aiPrompt" maxlength="4000" rows="3" placeholder="Ask a question..." required></textarea>
-      <button id="aiSend" type="submit">Send</button>
-    </form>
-    <p id="aiStatus" class="ai-status" role="status" aria-live="polite"></p>
+  <main id="aiWorkspace" class="ai-workspace" data-theme="midnight">
+    <aside id="aiSidebar" class="ai-sidebar" aria-label="Chat history">
+      <a class="ai-sidebar-brand" href="/ai.html">FEATHER.SH</a>
+      <button id="newChat" class="ai-new-chat" type="button"><span class="material-icons" aria-hidden="true">add</span> New chat</button>
+      <h2>Recent chats</h2>
+      <nav id="chatHistory" class="ai-chat-history" aria-label="Previous chats"></nav>
+      <a class="ai-sidebar-settings" href="/ai-settings.html">
+        <span class="material-icons" aria-hidden="true">settings</span> Feather settings
+      </a>
+    </aside>
+    <button id="sidebarToggle" class="ai-sidebar-toggle" type="button" aria-label="Close chat history" aria-expanded="true" title="Close chat history">
+      <span class="material-icons" aria-hidden="true">chevron_left</span>
+    </button>
+    <section class="ai-main">
+      <header class="ai-topbar">
+        <div>
+          <h1>FEATHER.SH</h1>
+          <p>AI for code, homework, ideas, and everything in between.</p>
+        </div>
+        <label class="ai-model-control" for="aiModel">Model
+          <select id="aiModel" disabled><option>Loading models…</option></select>
+        </label>
+      </header>
+      <section id="aiWelcome" class="ai-welcome" aria-labelledby="welcomeTitle">
+        <div class="ai-welcome-copy">
+          <img src="/main/img/ai-button.png" alt="">
+          <h2 id="welcomeTitle">What can I help with?</h2>
+          <p>Ask a question, explore an idea, or start with a prompt.</p>
+        </div>
+        <div class="ai-starters" aria-label="Starter prompts">
+          <button type="button" data-starter="Write a simple Python script that asks for my name and greets me. Explain each line."><strong>Python</strong><span>Make a simple greeting script</span></button>
+          <button type="button" data-starter="Help me write the opening of an imaginative short story about a hidden door in an old library."><strong>Story writing</strong><span>Start a story about a hidden door</span></button>
+          <button type="button" data-starter="Help me solve 3x + 7 = 22 step by step, and explain how to check the answer."><strong>Math help</strong><span>Solve an equation step by step</span></button>
+          <button type="button" data-starter="Explain how igneous, sedimentary, and metamorphic rocks form, with one example of each."><strong>Geology</strong><span>Learn how the three rock types form</span></button>
+        </div>
+      </section>
+      <ol id="aiMessages" class="ai-messages" aria-live="polite" hidden></ol>
+      <div class="ai-composer-area">
+        <div id="aiCommands" class="ai-commands" role="listbox" aria-label="Slash commands" hidden></div>
+        <form id="aiForm" class="ai-form">
+          <label class="visually-hidden" for="aiPrompt">Message Feather</label>
+          <textarea id="aiPrompt" maxlength="4000" rows="2" placeholder="Message Feather… Type / for commands"></textarea>
+          <button id="aiSend" type="submit" aria-label="Send message" title="Send message">
+            <span class="material-icons" aria-hidden="true">arrow_upward</span>
+          </button>
+        </form>
+        <p id="aiStatus" class="ai-status" role="status" aria-live="polite">Don’t enter passwords or other sensitive information.</p>
+      </div>
+    </section>
   </main>
   <script src="/main/js/ai.js"></script>
   <script src="/main/js/ub/nav.js"></script>
