@@ -4,19 +4,36 @@ import EpoxyTransport from "@mercuryworkshop/epoxy-transport";
 
 const addressForm = document.getElementById("addressForm");
 const addressInput = document.getElementById("address");
+const browserShell = document.querySelector(".browser-shell");
 const browserFrame = document.getElementById("browser");
 const status = document.getElementById("status");
+const browserClock = document.getElementById("browserClock");
 const wispServerSelect = document.getElementById("wispServer");
 const searchEngineSelect = document.getElementById("searchEngine");
+const browserTagline = document.getElementById("browserTagline");
+const taglines = [
+  "lolol",
+  "yoskii",
+  "srcxs/sxlvm the goat",
+  "this browser is wip",
+  "welcome 2027",
+  "inspired by utopia, and cherri",
+  "also isnpired by arctic a little",
+];
 const searchEngines = {
   google: { search: "https://www.google.com/search", home: "https://www.google.com/" },
   duckduckgo: { search: "https://duckduckgo.com/", home: "https://duckduckgo.com/" },
   bing: { search: "https://www.bing.com/search", home: "https://www.bing.com/" },
+  brave: { search: "https://search.brave.com/search", home: "https://search.brave.com/" },
+  startpage: { search: "https://www.startpage.com/sp/search", queryParam: "query", home: "https://www.startpage.com/" },
+  ecosia: { search: "https://www.ecosia.org/search", home: "https://www.ecosia.org/" },
+  yahoo: { search: "https://search.yahoo.com/search", queryParam: "p", home: "https://search.yahoo.com/" },
+  qwant: { search: "https://www.qwant.com/", home: "https://www.qwant.com/" },
+  mojeek: { search: "https://www.mojeek.com/search", home: "https://www.mojeek.com/" },
 };
 const searchEngineStorageKey = "dot.searchEngine";
 const assetRoot = "/main/scramjet-assets";
-const scramjetConfig = {
-  ...defaultConfigDev,
+const controllerConfig = {
   scramjetPath: `${assetRoot}/scramjet/scramjet.js`,
   injectPath: `${assetRoot}/controller/controller.inject.js`,
   wasmPath: `${assetRoot}/scramjet/scramjet.wasm`,
@@ -67,6 +84,34 @@ const wispServers = [
 const defaultWispServer = "mercury";
 const wispServerStorageKey = "dot.scramjet.wispServer";
 
+let taglineIndex = 0;
+window.setInterval(() => {
+  taglineIndex = (taglineIndex + 1) % taglines.length;
+  browserTagline.textContent = taglines[taglineIndex];
+}, 4000);
+
+function updateClock() {
+  const now = new Date();
+  browserClock.dateTime = now.toISOString();
+  browserClock.textContent = new Intl.DateTimeFormat(undefined, {
+    hour: "numeric",
+    minute: "2-digit",
+  }).format(now);
+}
+
+function showHome() {
+  browserShell.classList.add("browser-home");
+  addressInput.value = "";
+  const currentUrl = new URL(window.location.href);
+  currentUrl.searchParams.delete("url");
+  window.history.replaceState(null, "", currentUrl.href);
+  setStatus("Gelatin home");
+  updateClock();
+}
+
+updateClock();
+window.setInterval(updateClock, 1000);
+
 function populateWispServers() {
   const groups = new Map();
   for (const server of wispServers) {
@@ -97,7 +142,7 @@ function normalizeUrl(value) {
   if (!/^[a-z][a-z\d+.-]*:/i.test(input) &&
       !input.includes(".") && !/^localhost(?::\d+)?(?:\/|$)/i.test(input)) {
     const searchUrl = new URL(searchEngines[searchEngineSelect.value].search);
-    searchUrl.searchParams.set("q", input);
+    searchUrl.searchParams.set(searchEngines[searchEngineSelect.value].queryParam || "q", input);
     return searchUrl.href;
   }
 
@@ -154,7 +199,11 @@ async function start() {
   wispServerSelect.addEventListener("change", () => {
     localStorage.setItem(wispServerStorageKey, wispServerSelect.value);
     const currentUrl = new URL(window.location.href);
-    currentUrl.searchParams.set("url", addressInput.value);
+    if (browserShell.classList.contains("browser-home") || !addressInput.value) {
+      currentUrl.searchParams.delete("url");
+    } else {
+      currentUrl.searchParams.set("url", addressInput.value);
+    }
     window.location.assign(currentUrl.href);
   });
 
@@ -167,25 +216,34 @@ async function start() {
   const controller = new Controller({
     serviceworker,
     transport: new EpoxyTransport({ wisp: wispUrl }),
-    scramjetConfig,
+    config: controllerConfig,
+    scramjetConfig: defaultConfigDev,
   });
   await controller.wait();
 
   const frame = controller.createFrame(browserFrame);
   setStatus("Scramjet is ready.");
 
-  const initialUrl = new URLSearchParams(location.search).get("url") || searchEngines[searchEngineSelect.value].home;
-  addressInput.value = normalizeUrl(initialUrl);
-  frame.go(addressInput.value);
+  const initialUrl = new URLSearchParams(location.search).get("url");
+  if (initialUrl) {
+    addressInput.value = normalizeUrl(initialUrl);
+    browserShell.classList.remove("browser-home");
+    frame.go(addressInput.value);
+  }
 
   addressForm.addEventListener("submit", event => {
     event.preventDefault();
     try {
       const url = normalizeUrl(addressInput.value);
+      if (!url) {
+        setStatus("Enter an address or search term.");
+        return;
+      }
       addressInput.value = url;
       const currentUrl = new URL(window.location.href);
       currentUrl.searchParams.set("url", url);
       window.history.replaceState(null, "", currentUrl.href);
+      browserShell.classList.remove("browser-home");
       frame.go(url);
       setStatus("Loading…");
     } catch (error) {
@@ -195,12 +253,11 @@ async function start() {
 
   document.getElementById("back").addEventListener("click", () => frame.back());
   document.getElementById("forward").addEventListener("click", () => frame.forward());
-  document.getElementById("reload").addEventListener("click", () => frame.reload());
-  document.getElementById("home").addEventListener("click", () => {
-    addressInput.value = searchEngines[searchEngineSelect.value].home;
-    frame.go(addressInput.value);
-    setStatus("Loading…");
+  document.getElementById("reload").addEventListener("click", () => {
+    if (browserShell.classList.contains("browser-home")) updateClock();
+    else frame.reload();
   });
+  document.getElementById("home").addEventListener("click", showHome);
 
   document.addEventListener("keydown", event => {
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "l") {

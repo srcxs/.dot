@@ -14,79 +14,99 @@ body {
   color: #eee;
 }
 
-.scramjet-page > .navbar {
-  z-index: 2;
-  flex: 0 0 60px;
-}
-
 .browser-shell {
   display: flex;
   width: 100%;
   min-height: 0;
   flex: 1 1 auto;
   flex-direction: column;
-  gap: 12px;
-  padding: 16px clamp(10px, 2vw, 24px);
+  gap: 0;
+  padding: 0;
 }
 
 .browser-chrome {
   flex: 0 0 auto;
-  padding: 14px clamp(12px, 2vw, 24px) 10px;
-  border: 1px solid var(--theme-border);
-  border-radius: 16px;
+  padding: 8px clamp(10px, 2vw, 22px);
+  border-bottom: 1px solid var(--theme-border);
   background: var(--theme-surface);
-  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.22);
   backdrop-filter: blur(var(--theme-glass-blur, 0px));
 }
 
 .browser-topline {
+  position: relative;
   display: flex;
-  min-height: 48px;
+  min-height: 0;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 12px;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .browser-heading {
   display: flex;
   min-width: 0;
+  flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+  text-align: center;
+}
+
+.browser-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
 }
 
 .browser-icon {
   display: block;
-  width: 44px;
-  height: 44px;
+  width: 112px;
+  height: 80px;
   flex: 0 0 auto;
-  padding: 4px;
-  border: 1px solid var(--theme-border);
-  border-radius: 12px;
-  background: var(--theme-surface-strong);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
   object-fit: contain;
 }
 
-.browser-title h1 {
-  color: var(--col);
+.browser-clock {
+  color: #fff;
   font-size: 1.25rem;
+  font-weight: 500;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+}
+
+.browser-title h1 {
+  margin: 0;
+  color: var(--col);
+  font-size: 2rem;
   font-weight: 600;
+  letter-spacing: 0.16em;
   line-height: 1.2;
 }
 
-.browser-title span {
-  display: block;
-  margin-top: 3px;
-  color: #c4c4c4;
-  font-size: 0.8rem;
+.browser-tagline {
+  min-height: 1.2em;
+  margin: 12px 0 0;
+  color: #fff;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  text-align: center;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
 }
 
 #status {
+  position: absolute;
+  top: 0;
+  right: 0;
+  max-width: 35%;
   min-height: 1.25em;
   margin: 0;
   color: #d3d3d3;
   font-size: 0.8rem;
-  text-align: right;
+  text-align: center;
 }
 
 .browser-toolbar {
@@ -105,7 +125,7 @@ body {
 .browser-toolbar button,
 .browser-toolbar select,
 .wisp-setting select {
-  min-height: 40px;
+  min-height: 36px;
   border: 1px solid var(--theme-border);
   border-radius: 10px;
   background: var(--theme-surface-strong);
@@ -136,11 +156,22 @@ body {
 
 .browser-navigation button {
   display: grid;
-  width: 38px;
+  width: 36px;
   padding: 0;
   place-items: center;
   color: var(--col);
   font-size: 1.2rem;
+}
+
+.browser-control-icon {
+  display: block;
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.browser-control-icon-forward {
+  transform: scaleX(-1);
 }
 
 .browser-toolbar button {
@@ -214,35 +245,112 @@ body {
   width: 100%;
   min-height: 0;
   flex: 1 1 auto;
-  border: 1px solid var(--theme-border);
-  border-radius: 14px;
+  border: 0;
   background: #fff;
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+}
+
+.browser-shell.browser-home {
+  position: relative;
+  justify-content: flex-start;
+  background:
+    linear-gradient(rgba(13, 12, 24, 0.24), rgba(13, 12, 24, 0.38)),
+    url("/main/img/browser-background.png") center / cover no-repeat;
+}
+
+.browser-home .browser-chrome {
+  z-index: 1;
+  width: min(980px, calc(100% - 32px));
+  margin: clamp(24px, 7vh, 76px) auto 0;
+  padding: 12px clamp(12px, 3vw, 28px);
+  border: 0;
+  background: transparent;
+  backdrop-filter: none;
+}
+
+.browser-home .browser-topline {
+  gap: 0;
+  margin-bottom: 20px;
+}
+
+.browser-home .browser-heading {
+  gap: 10px;
+}
+
+.browser-home .browser-toolbar {
+  width: min(860px, 100%);
+  grid-template-columns: minmax(0, 1fr) minmax(120px, 155px) 64px;
+  margin: 0 auto;
+}
+
+.browser-home .browser-navigation {
+  display: none;
+}
+
+.browser-home .browser-tagline {
+  margin-top: 16px;
+}
+
+.browser-home .browser-connection {
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 18px;
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  background: rgba(15, 15, 25, 0.48);
+  backdrop-filter: blur(12px);
+}
+
+.browser-home #browser {
+  display: none;
 }
 
 .compact-layout .browser-shell {
-  gap: 8px;
-  padding-block: 8px;
+  gap: 0;
+  padding: 0;
 }
 
 .compact-layout .browser-chrome {
-  padding-block: 8px 7px;
+  padding-block: 6px;
 }
 
 .extra-large-icons .browser-navigation button {
   width: 42px;
-  font-size: 1.4rem;
+}
+
+.extra-large-icons .browser-control-icon {
+  width: 34px;
+  height: 34px;
 }
 
 @media (max-width: 760px) {
   .browser-shell {
-    gap: 8px;
-    padding: 10px;
+    gap: 0;
+    padding: 0;
   }
 
   .browser-toolbar {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 7px;
+  }
+
+  .browser-home .browser-toolbar {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .browser-home .browser-toolbar input {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .browser-home .browser-toolbar .go-button {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .browser-home .browser-toolbar #searchEngine {
+    grid-column: 1 / -1;
+    grid-row: 2;
   }
 
   .browser-navigation {
@@ -280,17 +388,19 @@ body {
     padding: 10px;
   }
 
-  .browser-topline {
-    align-items: flex-start;
+  .browser-icon {
+    width: 96px;
+    height: 68px;
   }
 
-  .browser-icon {
-    width: 38px;
-    height: 38px;
+  .browser-home .browser-chrome {
+    width: 100%;
+    margin-top: 5vh;
+    padding-inline: 12px;
   }
 
   #status {
-    max-width: 48vw;
+    max-width: 40%;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;

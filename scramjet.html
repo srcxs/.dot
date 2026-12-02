@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content=".dot">
-  <title>.dot - Browser</title>
+  <title>Gelatin Browser</title>
   <link rel="icon" type="image/png" href="/main/favicon.ico">
   <link href="/main/css/style.css" rel="stylesheet">
   <link href="/main/css/nav.css" rel="stylesheet">
@@ -19,59 +19,49 @@
   <script src="/main/scramjet-assets/controller/controller.api.js"></script>
 </head>
 <body class="scramjet-page">
-  <navbar class="navbar">
-    <div class="title"><a href="/main.html">
-      <img src="/main/favicon.ico" alt=".dot">&nbsp;.dot
-    </a></div>
-    <div class="pages">
-      <ul>
-        <li><a href="/apps.html" id="pageHover"><img class="nav-icon" src="/main/img/apps-button.png" alt="">Apps</a></li>
-        <li><a href="/main/gams/" id="pageHover"><img class="nav-icon" src="/main/img/game-button.png" alt="">Games</a></li>
-        <li><a href="/settings.html" id="pageHover"><img class="nav-icon" src="/main/img/settings.png" alt="">Settings</a></li>
-        <li><a href="/style.html" id="pageHover"><img class="nav-icon" src="/main/img/styles-button.png" alt="">Appearances</a></li>
-      </ul>
-      <span class="hamburger">
-        <span class="material-icons" id="menuBtn">menu</span>
-      </span>
-    </div>
-  </navbar>
-  <main class="browser-shell">
+<main class="browser-shell browser-home">
     <header class="browser-chrome">
       <div class="browser-topline">
         <div class="browser-heading">
-          <img class="browser-icon" src="/main/img/rh.png" alt="Browser">
-          <div class="browser-title">
-            <h1>Browser</h1>
-            <span>Powered by Scramjet</span>
+          <div class="browser-mark">
+            <img class="browser-icon" src="/main/img/browser-icon.png" alt="">
+            <time id="browserClock" class="browser-clock" aria-label="Current time"></time>
           </div>
+          <div class="browser-title"><h1>GELATIN</h1></div>
         </div>
         <p id="status" role="status" aria-live="polite">Starting Scramjet…</p>
       </div>
       <form id="addressForm" class="browser-toolbar">
         <div class="browser-navigation" aria-label="Page navigation">
-          <button id="back" type="button" aria-label="Back" title="Back">←</button>
-          <button id="forward" type="button" aria-label="Forward" title="Forward">→</button>
-          <button id="reload" type="button" aria-label="Reload" title="Reload">↻</button>
-          <button id="home" type="button" aria-label="Home" title="Home">⌂</button>
+          <button id="back" type="button" aria-label="Back" title="Back"><img class="browser-control-icon" src="/main/img/backward-button.png" alt=""></button>
+          <button id="forward" type="button" aria-label="Forward" title="Forward"><img class="browser-control-icon browser-control-icon-forward" src="/main/img/backward-button.png" alt=""></button>
+          <button id="reload" type="button" aria-label="Reload" title="Reload"><img class="browser-control-icon" src="/main/img/refresh-button.png" alt=""></button>
+          <button id="home" type="button" aria-label="Home" title="Home"><img class="browser-control-icon" src="/main/img/home-button.png" alt=""></button>
         </div>
         <input id="address" type="text" autocomplete="url" spellcheck="false" aria-label="Address or search" placeholder="Enter an address or search">
         <select id="searchEngine" aria-label="Search engine" title="Search engine">
           <option value="google">Google</option>
           <option value="duckduckgo">DuckDuckGo</option>
           <option value="bing">Bing</option>
+          <option value="brave">Brave</option>
+          <option value="startpage">Startpage</option>
+          <option value="ecosia">Ecosia</option>
+          <option value="yahoo">Yahoo</option>
+          <option value="qwant">Qwant</option>
+          <option value="mojeek">Mojeek</option>
         </select>
         <button class="go-button" type="submit">Go</button>
       </form>
+      <p id="browserTagline" class="browser-tagline">lolol</p>
       <div class="browser-connection">
         <label class="wisp-setting" for="wispServer">Wisp server
           <select id="wispServer" aria-label="Wisp server"></select>
         </label>
-        <p id="wispNotice">Use a secure Wisp server you trust. Changing servers reloads this page.</p>
+        <p id="wispNotice">If a site shows a TLS handshake error, retry or switch Wisp servers.</p>
       </div>
     </header>
-    <iframe id="browser" title="Scramjet browser"></iframe>
+    <iframe id="browser" title="Gelatin browser"></iframe>
   </main>
-  <script src="/main/js/ub/nav.js"></script>
   <script>
     window.addEventListener("error", function (event) {
       if (event.target === document.querySelector('script[type="module"]')) {
